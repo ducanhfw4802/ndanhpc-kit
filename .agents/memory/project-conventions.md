@@ -11,6 +11,6 @@ updated: 2026-10-10
 - Branch name format should follow: `feature/[task-slug]` or `fix/[bug-slug]`.
 
 ## Supported AI platforms (NDANHPC Kit)
-- NDANHPC Kit **only supports Gemini CLI and Google Antigravity**.
-- Do not claim compatibility with Claude Code, Cursor, Copilot, Windsurf, or other assistants unless the user explicitly expands scope.
-- Copy on the website, docs, FAQ, README, and marketing should describe NDANHPC Kit as an independent toolkit for Gemini CLI / Antigravity-style agent setups.
+- Primary: Gemini CLI and Google Antigravity (`.agents/` is the source of truth).
+- Secondary (since 2026-11-13, user-approved): Claude Code, Codex, Cursor via `npm run sync:platforms` (`.agents/scripts/sync_platforms.py`), which generates AGENTS.md, CLAUDE.md, .claude/ symlinks and .cursor/rules/*.mdc.
+- Do not claim support for other assistants (Copilot, Windsurf, ...) unless the user expands scope.

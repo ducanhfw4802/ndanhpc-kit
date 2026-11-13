@@ -233,6 +233,38 @@ eval(user_input)
         self.assertLessEqual(topics, {path.name for path in (TOOLKIT / "memory").glob("*.md")})
         self.assertLessEqual(len((TOOLKIT / "memory/MEMORY.md").read_text("utf-8").splitlines()), 200)
 
+    def test_sync_platforms_generates_and_detects_stale(self):
+        sync = load_module("agkit_sync_platforms", SCRIPTS / "sync_platforms.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".agents/rules").mkdir(parents=True)
+            (root / ".agents/agent").mkdir()
+            (root / ".agents/skills/demo").mkdir(parents=True)
+            (root / ".agents/rules/core.md").write_text(
+                "---\nname: core\ntrigger: always_on\n---\n# Core\n", "utf-8")
+            (root / ".agents/agent/dbg.md").write_text(
+                "---\nname: dbg\ndescription: Debug things\n---\n# Dbg\n", "utf-8")
+            (root / ".agents/skills/demo/SKILL.md").write_text(
+                "---\nname: demo\ndescription: Demo skill\n---\n# Demo\n", "utf-8")
+            argv = sys.argv
+            try:
+                sys.argv = ["sync", "--target", str(root)]
+                sync.main()
+                self.assertIn("Debug things", (root / "AGENTS.md").read_text("utf-8"))
+                self.assertIn("@AGENTS.md", (root / "CLAUDE.md").read_text("utf-8"))
+                self.assertIn("alwaysApply: true", (root / ".cursor/rules/core.mdc").read_text("utf-8"))
+                self.assertTrue((root / ".claude/skills/demo/SKILL.md").exists())
+                sys.argv = ["sync", "--target", str(root), "--check"]
+                with self.assertRaises(SystemExit) as ok:
+                    sync.main()
+                self.assertEqual(ok.exception.code, 0)
+                (root / "AGENTS.md").write_text("old", "utf-8")
+                with self.assertRaises(SystemExit) as stale:
+                    sync.main()
+                self.assertEqual(stale.exception.code, 1)
+            finally:
+                sys.argv = argv
+
 
 if __name__ == "__main__":
     unittest.main()

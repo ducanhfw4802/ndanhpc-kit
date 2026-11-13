@@ -62,6 +62,22 @@ ndanhpc-kit/
 
 ---
 
+## 🔌 Hỗ Trợ Nhiều Công Cụ AI (Claude Code, Codex, Cursor)
+
+`.agents/` là nguồn chuẩn dành cho Gemini CLI / Antigravity. Với các công cụ khác, chạy:
+
+```bash
+npm run sync:platforms   # hoặc: python3 .agents/scripts/sync_platforms.py
+```
+
+| Công cụ | File được sinh ra |
+|---|---|
+| Codex (Cursor cũng đọc) | `AGENTS.md` |
+| Claude Code | `CLAUDE.md`, `.claude/skills`, `.claude/agents` (symlink về `.agents/`) |
+| Cursor | `.cursor/rules/*.mdc` |
+
+Lệnh `init` / `update` tự động chạy bước đồng bộ này nếu có `python3`. Dùng `--check` để kiểm tra file sinh ra có cũ không.
+
 ## ⚡ Cài Đặt, Cập Nhật & Gỡ Bỏ Từ Xa (Remote 1 Lệnh Duy Nhất)
 
 Bạn **không cần phải clone cả kho mã nguồn hay làm thủ công**. Trên bất kỳ máy tính nào, bạn có thể sử dụng trực tiếp qua **`npx`**, **`npm`** hoặc **`curl`**:
