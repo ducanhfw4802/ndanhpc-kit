@@ -39,7 +39,7 @@ Sử dụng thủ công từng file `prompt.txt` (01 → 06):
 
 ### Cách 2: One-Click Auto Workflow (Đề xuất)
 
-Gọi workflow `/generate_automation_from_testcases` + đính kèm Test Cases:
+Gọi workflow `/generate-automation-from-testcases` + đính kèm Test Cases:
 - Agent tự: Đọc TC → Mở Browser → Lấy Locator → Sinh POM → Sinh Script → Chạy Test → Sửa Bug → Đến khi PASS
 - **Ưu điểm:** Toàn bộ tự động sau 1 lệnh duy nhất
 
@@ -47,11 +47,9 @@ Gọi workflow `/generate_automation_from_testcases` + đính kèm Test Cases:
 
 ## 📋 Rules tham chiếu
 
-- `.agent/rules/automation_rules.md` — POM, Data, Naming conventions
-- `.agent/rules/locator_strategy.md` — Thứ tự ưu tiên locator
-- `.agent/rules/playwright_rules.md` — Playwright-specific rules
-- `.agent/rules/selenium_rules.md` — Selenium-specific rules
-- `.agent/rules/appium_rules.md` — Appium-specific rules
+- `.agents/rules/qa-testing-rules.md` — POM, Smart Waits, Locator strategy, Test Data & DoD
+- `.agents/skills/qa-automation-workflow/SKILL.md` — Quy trình automation Playwright/Selenium/Appium
+- `.agents/skills/smart-locator/SKILL.md` — Thứ tự ưu tiên locator bền vững
 
 ## 📁 Hướng dẫn nhanh
 

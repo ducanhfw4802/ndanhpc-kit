@@ -23,6 +23,12 @@ test('allows normal project cleanup', () => {
 
 test('blocks destructive root and disk commands', () => {
   assert.equal(evaluateCommand('sudo rm -rf /').allowed, false);
+  assert.equal(evaluateCommand('rm -r -f /').allowed, false);
+  assert.equal(evaluateCommand('rm --recursive --force /').allowed, false);
+  assert.equal(evaluateCommand('rm -rf --no-preserve-root /').allowed, false);
+  assert.equal(evaluateCommand('rm -rf /*').allowed, false);
+  assert.equal(evaluateCommand('rm -rf "/"').allowed, false);
+  assert.equal(evaluateCommand('rm -rf /tmp/build-cache').allowed, true);
   assert.equal(evaluateCommand('mkfs.ext4 /dev/sda1').allowed, false);
   assert.equal(evaluateCommand('dd if=/dev/zero of=/dev/sda').allowed, false);
   assert.equal(evaluateCommand('format C:').allowed, false);
@@ -55,13 +61,41 @@ test('runtime contract uses documented CLI capabilities instead of an invented v
   assert.deepEqual(contract.requiredCliCommands, ['changelog', 'plugin', 'update']);
 });
 
-test('MCP sync detects placeholders and plans without writing', () => {
-  const plan = planSync({root, target: 'suite', force: false});
-  assert.equal(plan.placeholders, true);
-  assert.ok(Object.keys(plan.workspace.mcpServers).length > 0);
+test('doctor passes in consumer project mode with mismatched package version', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-consumer-'));
+  try {
+    fs.cpSync(path.join(root, '.agents'), path.join(temporary, '.agents'), {recursive: true});
+    fs.writeFileSync(path.join(temporary, 'package.json'), JSON.stringify({name: 'my-app', version: '0.1.0'}), 'utf8');
+    const report = diagnose(temporary);
+    assert.equal(report.phases.validation, true);
+    assert.equal(report.counts.mode, 'consumer-project');
+    assert.equal(report.passed, true);
+  } finally {
+    fs.rmSync(temporary, {recursive: true, force: true});
+  }
 });
 
-test('plugin builder creates manifest, commands, skills, and hook', () => {
+test('MCP sync detects placeholders and plans without writing (including empty target file)', () => {
+  const tempHome = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-home-'));
+  const prevHome = process.env.HOME;
+  try {
+    const suiteConfig = path.join(tempHome, '.gemini', 'config', 'mcp_config.json');
+    fs.mkdirSync(path.dirname(suiteConfig), {recursive: true});
+    fs.writeFileSync(suiteConfig, '', 'utf8');
+    process.env.HOME = tempHome;
+    const plan = planSync({root, target: 'suite', force: false});
+    assert.equal(plan.placeholders, true);
+    assert.ok(Object.keys(plan.workspace.mcpServers).length > 0);
+    assert.deepEqual(plan.conflicts, []);
+    assert.equal(fs.readFileSync(suiteConfig, 'utf8'), '');
+  } finally {
+    if (prevHome === undefined) delete process.env.HOME;
+    else process.env.HOME = prevHome;
+    fs.rmSync(tempHome, {recursive: true, force: true});
+  }
+});
+
+test('plugin builder creates manifest, commands, skills, and plugin-relative hook', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ag-kit-plugin-'));
   const output = path.join(temporary, 'plugin');
   const manifest = buildPlugin(root, output);
@@ -71,6 +105,8 @@ test('plugin builder creates manifest, commands, skills, and hook', () => {
   assert.ok(fs.existsSync(path.join(output, 'gemini-extension.json')));
   assert.ok(fs.existsSync(path.join(output, 'commands/ag-kit/orchestrate.toml')));
   assert.ok(fs.existsSync(path.join(output, 'hooks/hooks.json')));
+  const builtHooks = JSON.parse(fs.readFileSync(path.join(output, 'hooks/hooks.json'), 'utf8'));
+  assert.equal(builtHooks.PreToolUse[0].command, 'node hooks/validate-tool-call.mjs');
   assert.ok(fs.existsSync(path.join(output, 'PLUGIN_CONTENTS.json')));
   const firstInventory = fs.readFileSync(path.join(output, 'PLUGIN_CONTENTS.json'), 'utf8');
   buildPlugin(root, output);

@@ -79,58 +79,109 @@ function getLocalVersion() {
 
 function getRemoteVersion() {
   return new Promise(resolve => {
-    https.get(`${RAW_BASE_URL}/.agents/VERSION`, res => {
-      if (res.statusCode !== 200) {
+    const fetchUrl = (url, redirects = 0) => {
+      if (redirects > 5) {
         resolve(null);
         return;
       }
-      let data = '';
-      res.on('data', chunk => (data += chunk));
-      res.on('end', () => resolve(data.trim()));
-    }).on('error', () => resolve(null));
+      const req = https.get(url, { timeout: 10000 }, res => {
+        if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+          res.resume();
+          fetchUrl(new URL(res.headers.location, url).href, redirects + 1);
+          return;
+        }
+        if (res.statusCode !== 200) {
+          res.resume();
+          resolve(null);
+          return;
+        }
+        let data = '';
+        res.on('data', chunk => (data += chunk));
+        res.on('end', () => resolve(data.trim()));
+      });
+      req.on('timeout', () => { req.destroy(); resolve(null); });
+      req.on('error', () => resolve(null));
+    };
+    fetchUrl(`${RAW_BASE_URL}/.agents/VERSION`);
   });
+}
+
+function downloadFile(url, dest, redirects = 0) {
+  return new Promise((resolve, reject) => {
+    if (redirects > 5) {
+      reject(new Error('Quá số lần chuyển hướng HTTP cho phép.'));
+      return;
+    }
+    const req = https.get(url, { timeout: 30000 }, res => {
+      if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+        res.resume();
+        const nextUrl = new URL(res.headers.location, url).href;
+        downloadFile(nextUrl, dest, redirects + 1).then(resolve, reject);
+        return;
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        reject(new Error(`Tải về thất bại (HTTP ${res.statusCode}).`));
+        return;
+      }
+      const file = fs.createWriteStream(dest);
+      file.on('error', err => {
+        file.close(() => reject(err));
+      });
+      res.pipe(file);
+      file.on('finish', () => file.close(resolve));
+    });
+    req.on('timeout', () => req.destroy(new Error('Quá thời gian kết nối khi tải bản phát hành.')));
+    req.on('error', reject);
+  });
+}
+
+function countInstalledComponents(targetAgentsDir) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(targetAgentsDir, 'manifest.json'), 'utf8'));
+    return (
+      Object.keys(manifest.agents || {}).length +
+      Object.keys(manifest.skills || {}).length +
+      Object.keys(manifest.workflows || {}).length +
+      Object.keys(manifest.rules || {}).length
+    );
+  } catch {
+    return 131;
+  }
 }
 
 function copyRecursive(src, dest) {
   fs.cpSync(src, dest, { recursive: true, verbatimSymlinks: true });
 }
 
-async function downloadAndExtractAgents(targetAgentsDir) {
+async function downloadAndExtractAgents(targetAgentsDir, { preferRemote = false } = {}) {
   const tmpDir = path.join(TARGET_DIR, '.tmp_ndanhpc_' + Date.now());
   fs.mkdirSync(tmpDir, { recursive: true });
   const tarFile = path.join(tmpDir, 'kit.tar.gz');
 
   try {
-    // Check if package has bundled .agents
+    // Only use bundled .agents on initial install (not during remote update)
     const bundledAgents = path.join(PACKAGE_ROOT, '.agents');
-    if (fs.existsSync(bundledAgents) && fs.existsSync(path.join(bundledAgents, 'VERSION'))) {
+    if (!preferRemote && fs.existsSync(bundledAgents) && fs.existsSync(path.join(bundledAgents, 'VERSION'))) {
+      if (fs.existsSync(targetAgentsDir)) {
+        fs.rmSync(targetAgentsDir, { recursive: true, force: true });
+      }
       copyRecursive(bundledAgents, targetAgentsDir);
       return true;
     }
 
-    // Fallback: download archive from GitHub
+    // Download archive from GitHub
     console.log(`${colors.cyan}ℹ Đang tải bản phát hành mới nhất từ GitHub (${REPO_OWNER}/${REPO_NAME})...${colors.reset}`);
-    await new Promise((resolve, reject) => {
-      const file = fs.createWriteStream(tarFile);
-      const req = https.get(TARBALL_URL, res => {
-        if (res.statusCode === 301 || res.statusCode === 302) {
-          https.get(res.headers.location, redirectRes => {
-            redirectRes.pipe(file);
-            file.on('finish', () => { file.close(resolve); });
-          }).on('error', reject);
-        } else {
-          res.pipe(file);
-          file.on('finish', () => { file.close(resolve); });
-        }
-      });
-      req.on('error', reject);
-    });
+    await downloadFile(TARBALL_URL, tarFile);
 
     console.log(`${colors.cyan}ℹ Đang giải nén bộ não AI khép kín (.agents/)...${colors.reset}`);
     execSync(`tar -xzf "${tarFile}" -C "${tmpDir}"`, { stdio: 'inherit' });
     const extractedDir = path.join(tmpDir, `${REPO_NAME}-${REPO_BRANCH}`, '.agents');
     if (!fs.existsSync(extractedDir)) {
       throw new Error('Gói tải về không chứa thư mục .agents hợp lệ.');
+    }
+    if (fs.existsSync(targetAgentsDir)) {
+      fs.rmSync(targetAgentsDir, { recursive: true, force: true });
     }
     copyRecursive(extractedDir, targetAgentsDir);
     return true;
@@ -151,9 +202,10 @@ function syncPlatforms() {
 }
 
 function removeSyncedPlatforms() {
+  const MARK = 'generated by sync_platforms.py';
   for (const f of ['AGENTS.md', 'CLAUDE.md']) {
     const fp = path.join(TARGET_DIR, f);
-    if (fs.existsSync(fp) && fs.readFileSync(fp, 'utf8').includes('generated by sync_platforms.py')) fs.rmSync(fp);
+    if (fs.existsSync(fp) && fs.readFileSync(fp, 'utf8').includes(MARK)) fs.rmSync(fp);
   }
   for (const l of ['skills', 'agents']) {
     const lp = path.join(TARGET_DIR, '.claude', l);
@@ -161,7 +213,14 @@ function removeSyncedPlatforms() {
   }
   const rules = path.join(TARGET_DIR, '.cursor', 'rules');
   if (fs.existsSync(rules)) {
-    for (const f of fs.readdirSync(rules)) if (f.endsWith('.mdc')) fs.rmSync(path.join(rules, f));
+    for (const f of fs.readdirSync(rules)) {
+      const fp = path.join(rules, f);
+      try {
+        if (f.endsWith('.mdc') && fs.lstatSync(fp).isFile() && fs.readFileSync(fp, 'utf8').includes(MARK)) {
+          fs.rmSync(fp);
+        }
+      } catch {}
+    }
   }
   for (const d of [rules, path.join(TARGET_DIR, '.cursor'), path.join(TARGET_DIR, '.claude')]) {
     try { fs.rmdirSync(d); } catch {}
@@ -200,10 +259,13 @@ async function cmdInit() {
       try {
         execSync(`python3 "${validatorPath}"`, { stdio: 'pipe' });
         console.log(`${colors.green}✔ Kiểm định toàn vẹn cấu trúc: 100% SẴN SÀNG.${colors.reset}`);
-      } catch {}
+      } catch {
+        console.log(`${colors.yellow}⚠ Kiểm định cấu trúc có cảnh báo/lỗi. Chạy 'python3 .agents/scripts/validate_kit.py' để xem chi tiết.${colors.reset}`);
+      }
     }
 
-    console.log(`\n${colors.bold}${colors.green}🎉 CHÚC MỪNG! DỰ ÁN CỦA BẠN ĐÃ SỞ HỮU TRỌN BỘ 121 THÀNH PHẦN AI AGENTS.${colors.reset}`);
+    const totalCount = countInstalledComponents(targetAgents);
+    console.log(`\n${colors.bold}${colors.green}🎉 CHÚC MỪNG! DỰ ÁN CỦA BẠN ĐÃ SỞ HỮU TRỌN BỘ ${totalCount} THÀNH PHẦN AI AGENTS.${colors.reset}`);
     console.log(`Cách sử dụng nhanh:`);
     console.log(`  • ${colors.cyan}npx ndanhpc-kit tui${colors.reset}         # Mở bảng điều khiển Terminal TUI`);
     console.log(`  • ${colors.cyan}npx ndanhpc-kit web${colors.reset}         # Mở Cổng thông tin Web Portal trực quan`);
@@ -250,15 +312,21 @@ async function cmdUpdate() {
     copyRecursive(memoryDir, tmpBackup);
   }
 
-  // Backup entire .agents
+  // Backup entire .agents (abort if backup fails so rollback stays intact)
   const bakDir = path.join(TARGET_DIR, '.agents.bak');
   try {
     fs.rmSync(bakDir, { recursive: true, force: true });
     copyRecursive(targetAgents, bakDir);
-  } catch {}
+  } catch (err) {
+    if (fs.existsSync(tmpBackup)) {
+      fs.rmSync(tmpBackup, { recursive: true, force: true });
+    }
+    console.error(`${colors.red}✖ Không thể tạo bản sao lưu '.agents.bak/': ${err.message}${colors.reset}`);
+    process.exit(1);
+  }
 
   try {
-    await downloadAndExtractAgents(targetAgents);
+    await downloadAndExtractAgents(targetAgents, { preferRemote: true });
     // Restore memory
     if (fs.existsSync(tmpBackup)) {
       copyRecursive(tmpBackup, memoryDir);
@@ -268,8 +336,31 @@ async function cmdUpdate() {
     const updatedVer = getLocalVersion();
     console.log(`\n${colors.green}✔ Cập nhật thành công lên NDANHPC Kit v${updatedVer}!${colors.reset}`);
     syncPlatforms();
+
+    const validatorPath = path.join(targetAgents, 'scripts', 'validate_kit.py');
+    if (fs.existsSync(validatorPath)) {
+      try {
+        execSync(`python3 "${validatorPath}"`, { stdio: 'pipe' });
+        console.log(`${colors.green}✔ Kiểm định toàn vẹn cấu trúc: 100% SẴN SÀNG.${colors.reset}`);
+      } catch {
+        console.log(`${colors.yellow}⚠ Kiểm định cấu trúc có cảnh báo/lỗi. Chạy 'python3 .agents/scripts/validate_kit.py' để xem chi tiết.${colors.reset}`);
+      }
+    }
     console.log(`${colors.dim}Bản sao lưu trước khi cập nhật được lưu tạm tại '.agents.bak/'.${colors.reset}`);
   } catch (err) {
+    if (fs.existsSync(bakDir)) {
+      try {
+        fs.rmSync(targetAgents, { recursive: true, force: true });
+        copyRecursive(bakDir, targetAgents);
+        console.error(`${colors.yellow}↺ Đã khôi phục thư mục .agents/ từ bản sao lưu '.agents.bak/'.${colors.reset}`);
+      } catch {}
+    }
+    if (fs.existsSync(tmpBackup)) {
+      try {
+        copyRecursive(tmpBackup, memoryDir);
+        fs.rmSync(tmpBackup, { recursive: true, force: true });
+      } catch {}
+    }
     console.error(`${colors.red}✖ Lỗi khi cập nhật: ${err.message}${colors.reset}`);
     process.exit(1);
   }
@@ -284,6 +375,8 @@ async function cmdCheck() {
   console.log(`  • Phiên bản mới nhất trên GitHub: ${colors.green}v${remoteVer || 'Không xác định'}${colors.reset}`);
   if (currentVer && remoteVer && currentVer === remoteVer) {
     console.log(`  • Trạng thái                     : ${colors.green}Đang ở bản mới nhất ✔${colors.reset}`);
+  } else if (currentVer && !remoteVer) {
+    console.log(`  • Trạng thái                     : ${colors.yellow}Không thể kiểm tra phiên bản trên GitHub (offline hoặc lỗi mạng)${colors.reset}`);
   } else if (currentVer) {
     console.log(`  • Trạng thái                     : ${colors.yellow}Có bản cập nhật mới!${colors.reset} Chạy: npx ndanhpc-kit update`);
   } else {

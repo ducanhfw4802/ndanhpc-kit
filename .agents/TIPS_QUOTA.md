@@ -73,4 +73,4 @@ Code ưu tiên Claude, nhưng hãy biết cách phân bổ cho các Model khác 
 ### Khi quản lý conversation
 
 *   **Tách conversation nhỏ theo task:** Mỗi conversation dài tích lũy context — càng dài, mỗi lượt chat tiếp theo AI càng phải đọc lại nhiều, token tăng cấp số nhân. Nên mở conversation mới cho mỗi task độc lập (ví dụ: 1 conversation cho Login Page, 1 conversation khác cho Dashboard Page).
-*   **Tận dụng Workflows (Slash Commands) có sẵn:** Thay vì mô tả lại quy trình dài dòng, dùng trực tiếp slash commands đã được define sẵn (ví dụ: `/generate_automation_from_testcases`). Workflow đã chứa prompt tối ưu, giúp AI hiểu đúng yêu cầu ngay lần đầu mà không cần giải thích thêm.
+*   **Tận dụng Workflows (Slash Commands) có sẵn:** Thay vì mô tả lại quy trình dài dòng, dùng trực tiếp slash commands đã được define sẵn (ví dụ: `/generate-automation-from-testcases`). Workflow đã chứa prompt tối ưu, giúp AI hiểu đúng yêu cầu ngay lần đầu mà không cần giải thích thêm.

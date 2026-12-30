@@ -43,7 +43,8 @@
           "php-patterns": "^1.0.0",
           "powershell-windows": "^1.0.0",
           "python-patterns": "^1.0.0",
-          "rust-pro": "^1.0.0"
+          "rust-pro": "^1.0.0",
+          "web-scraping-patterns": "^1.0.0"
         }
       },
       "tools": [
@@ -61,8 +62,10 @@
       "path": "agent/code-archaeologist.md",
       "requires": {
         "skills": {
+          "batch-operations": "^1.0.0",
           "clean-code": "^2.0.0",
           "code-review-checklist": "^1.0.0",
+          "code-review-graph": "^1.0.0",
           "simplify-code": "^1.0.0"
         }
       },
@@ -120,6 +123,7 @@
           "bash-linux": "^1.0.0",
           "clean-code": "^2.0.0",
           "deployment-procedures": "^1.0.0",
+          "docker-k8s-patterns": "^1.0.0",
           "powershell-windows": "^1.0.0",
           "server-management": "^1.0.0"
         }
@@ -184,6 +188,7 @@
           "design-spec": "^1.0.0",
           "frontend-architecture": "^1.0.0",
           "frontend-design": "^1.0.0",
+          "i18n-localization": "^1.0.0",
           "lint-and-validate": "^1.0.0",
           "nextjs-react-expert": "^1.0.0",
           "tailwind-patterns": "^1.0.0",
@@ -208,6 +213,7 @@
         "skills": {
           "frontend-architecture": "^1.0.0",
           "frontend-design": "^1.0.0",
+          "i18n-localization": "^1.0.0",
           "responsive-web-design": "^1.0.0",
           "tailwind-patterns": "^1.0.0",
           "ui-ux-pro-max": "^2.15.0",
@@ -215,11 +221,12 @@
         }
       },
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "version": "1.0.0"
     },
@@ -273,11 +280,12 @@
         }
       },
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "version": "1.0.0"
     },
@@ -293,6 +301,7 @@
           "clean-code": "^2.0.0",
           "context-compression": "^1.0.0",
           "coordinator-mode": "^1.0.0",
+          "intelligent-routing": "^1.1.0",
           "lint-and-validate": "^1.0.0",
           "memory-system": "^1.0.0",
           "parallel-agents": "^1.0.0",
@@ -519,11 +528,12 @@
         }
       },
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "version": "1.0.0"
     },
@@ -539,11 +549,12 @@
         }
       },
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "version": "1.0.0"
     }

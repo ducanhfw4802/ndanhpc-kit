@@ -1,4 +1,4 @@
-/generate_automation_from_testcases
+/generate-automation-from-testcases
 
 # CONTEXT
 - Language: Java
@@ -21,7 +21,7 @@
 - Agent PHẢI sinh file đúng vị trí trong project structure hiện tại
 
 ## B. Chưa có project (NEW PROJECT)
-- Agent tự scaffold structure theo workflow /generate_automation_framework
+- Agent tự scaffold structure theo workflow /generate-automation-framework
 
 # TEST CASES
 [DÁN TEST CASES VÀO ĐÂY — dưới dạng bảng hoặc danh sách steps]

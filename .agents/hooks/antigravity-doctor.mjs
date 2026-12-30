@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 
 function parseArgs(argv) {
   const options = {root: process.cwd(), json: false, strict: false};
@@ -195,25 +196,36 @@ function checkPlugin(root, report) {
   }
 }
 
+function isToolkitSourceRepo(root) {
+  const pkgFile = path.join(root, 'package.json');
+  if (!fs.existsSync(pkgFile)) return false;
+  try {
+    return JSON.parse(fs.readFileSync(pkgFile, 'utf8')).name === 'ndanhpc-kit';
+  } catch {
+    return false;
+  }
+}
+
 function checkValidation(root, report) {
-  const requiredFiles = [
-    '.agents/hooks/tests/antigravity.test.mjs',
-    'MIGRATION.md',
-    'SECURITY.md'
-  ];
+  const toolkitRepo = isToolkitSourceRepo(root);
+  const requiredFiles = toolkitRepo
+    ? ['.agents/hooks/tests/antigravity.test.mjs', 'MIGRATION.md', 'SECURITY.md']
+    : ['.agents/hooks/tests/antigravity.test.mjs'];
   for (const file of requiredFiles) {
     if (!fs.existsSync(path.join(root, file))) add(report, 'error', 'validation', 'validation.file_missing', file, 'Production validation or operator documentation is missing.');
   }
 
   const versionFiles = [
-    ['.agents/VERSION', value => value.trim()],
-    ['package.json', value => JSON.parse(value).version]
+    ['.agents/VERSION', value => value.trim()]
   ];
-  if (fs.existsSync(path.join(root, 'cli'))) {
-    versionFiles.push(['cli/package.json', value => JSON.parse(value).version]);
-  }
-  if (fs.existsSync(path.join(root, 'web'))) {
-    versionFiles.push(['web/package.json', value => JSON.parse(value).version]);
+  if (toolkitRepo) {
+    versionFiles.push(['package.json', value => JSON.parse(value).version]);
+    if (fs.existsSync(path.join(root, 'cli'))) {
+      versionFiles.push(['cli/package.json', value => JSON.parse(value).version]);
+    }
+    if (fs.existsSync(path.join(root, 'web'))) {
+      versionFiles.push(['web/package.json', value => JSON.parse(value).version]);
+    }
   }
   const versions = [];
   for (const [file, parse] of versionFiles) {
@@ -228,8 +240,11 @@ function checkValidation(root, report) {
       add(report, 'error', 'validation', 'validation.version_invalid', file, error.message);
     }
   }
-  const unique = new Set(versions.map(([, value]) => value));
-  if (unique.size > 1) add(report, 'error', 'validation', 'validation.version_mismatch', 'VERSION', `Release versions are not synchronized: ${versions.map(([file, value]) => `${file}=${value}`).join(', ')}`);
+  if (toolkitRepo) {
+    const unique = new Set(versions.map(([, value]) => value));
+    if (unique.size > 1) add(report, 'error', 'validation', 'validation.version_mismatch', 'VERSION', `Release versions are not synchronized: ${versions.map(([file, value]) => `${file}=${value}`).join(', ')}`);
+  }
+  report.counts.mode = toolkitRepo ? 'toolkit-repo' : 'consumer-project';
   report.counts.releaseVersions = Object.fromEntries(versions);
 }
 
@@ -266,7 +281,7 @@ function printHuman(report) {
   console.log(report.passed ? '[PASS] Antigravity contract is ready.' : '[FAIL] Antigravity contract has blocking findings.');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const options = parseArgs(process.argv.slice(2));
     if (options.help) {

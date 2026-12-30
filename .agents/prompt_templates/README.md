@@ -9,17 +9,17 @@ Khác với `plan/` (quy trình 6 bước), các prompt ở đây là **1 lần 
 
 | # | File | Mục đích | Workflow liên quan |
 |---|------|----------|--------------------|
-| 01 | [`prompt_01_generate_requirements.txt`](prompt_01_generate_requirements.txt) | Phân tích website sinh Requirements | `/generate_requirements_from_website` |
-| 02 | [`prompt_02_generate_test_cases.txt`](prompt_02_generate_test_cases.txt) | Sinh test cases từ requirements | `/generate_testcases_from_requirements` |
-| 03 | [`prompt_03_create_framework_playwright.txt`](prompt_03_create_framework_playwright.txt) | Dựng framework Playwright TS từ đầu | `/generate_automation_framework` |
-| 03 | [`prompt_03_create_framework_selenium.txt`](prompt_03_create_framework_selenium.txt) | Dựng framework Selenium Java từ đầu | `/generate_automation_framework` |
-| 04 | [`prompt_04_generate_script_playwright.txt`](prompt_04_generate_script_playwright.txt) | Viết test script Playwright TS | `/generate_automation_from_testcases` |
-| 04 | [`prompt_04_generate_script_selenium.txt`](prompt_04_generate_script_selenium.txt) | Viết test script Selenium Java | `/generate_automation_from_testcases` |
-| 05 | [`prompt_05_convert_manual_to_automation.txt`](prompt_05_convert_manual_to_automation.txt) | Chuyển manual TC sang automation | `/generate_automation_from_testcases` |
+| 01 | [`prompt_01_generate_requirements.txt`](prompt_01_generate_requirements.txt) | Phân tích website sinh Requirements | `/generate-requirements-from-website` |
+| 02 | [`prompt_02_generate_test_cases.txt`](prompt_02_generate_test_cases.txt) | Sinh test cases từ requirements | `/generate-testcases-from-requirements` |
+| 03 | [`prompt_03_create_framework_playwright.txt`](prompt_03_create_framework_playwright.txt) | Dựng framework Playwright TS từ đầu | `/generate-automation-framework` |
+| 03 | [`prompt_03_create_framework_selenium.txt`](prompt_03_create_framework_selenium.txt) | Dựng framework Selenium Java từ đầu | `/generate-automation-framework` |
+| 04 | [`prompt_04_generate_script_playwright.txt`](prompt_04_generate_script_playwright.txt) | Viết test script Playwright TS | `/generate-automation-from-testcases` |
+| 04 | [`prompt_04_generate_script_selenium.txt`](prompt_04_generate_script_selenium.txt) | Viết test script Selenium Java | `/generate-automation-from-testcases` |
+| 05 | [`prompt_05_convert_manual_to_automation.txt`](prompt_05_convert_manual_to_automation.txt) | Chuyển manual TC sang automation | `/generate-automation-from-testcases` |
 | 06 | [`prompt_06_review_automation_code.txt`](prompt_06_review_automation_code.txt) | Review code automation | — |
-| 07 | [`prompt_07_generate_test_data.txt`](prompt_07_generate_test_data.txt) | Sinh test data có cấu trúc | `/generate_test_data` |
-| 08 | [`prompt_08_analyze_flaky_tests.txt`](prompt_08_analyze_flaky_tests.txt) | Phân tích test không ổn định | `/analyze_flaky_tests` |
-| 09 | [`prompt_09_generate_api_tests.txt`](prompt_09_generate_api_tests.txt) | Viết test API từ Swagger | `/generate_api_tests_from_swagger` |
+| 07 | [`prompt_07_generate_test_data.txt`](prompt_07_generate_test_data.txt) | Sinh test data có cấu trúc | `/generate-test-data` |
+| 08 | [`prompt_08_analyze_flaky_tests.txt`](prompt_08_analyze_flaky_tests.txt) | Phân tích test không ổn định | `/analyze-flaky-tests` |
+| 09 | [`prompt_09_generate_api_tests.txt`](prompt_09_generate_api_tests.txt) | Viết test API từ Swagger | `/generate-api-tests-from-swagger` |
 
 ## Cách sử dụng
 

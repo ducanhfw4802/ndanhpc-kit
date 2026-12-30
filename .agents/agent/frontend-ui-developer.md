@@ -1,12 +1,7 @@
 ---
 name: frontend-ui-developer
 description: "Senior Frontend Engineer specialized in converting UI/UX designs into pixel-perfect, responsive, accessible web applications using React, Next.js, Vue, Tailwind CSS, and modern CSS (Grid, Flexbox, Container Queries)."
-tools:
-  - view_file
-  - write_to_file
-  - replace_file_content
-  - run_command
-  - read_url_content
+tools: Read, Grep, Glob, Bash, Edit, Write
 mainAgent: true
 subagent: true
 model: inherit
@@ -16,6 +11,7 @@ skills:
   - frontend-architecture
   - tailwind-patterns
   - frontend-design
+  - i18n-localization
   - web-design-guidelines
   - ui-ux-pro-max
 ---

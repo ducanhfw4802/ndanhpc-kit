@@ -1,4 +1,4 @@
-/generate_testcases_from_requirements
+/generate-testcases-from-requirements
 
 # CONTEXT
 - System type: [Web / Mobile / API]
@@ -9,7 +9,7 @@
 # MODE
 # [Chọn 1 trong 2 modes]
 # - QUICK: Sinh test cases nhanh (mặc định nếu không chỉ định)
-# - FULL RBT: Quy trình 6 bước đầy đủ → thay bằng /generate_manual_testcases_rbt
+# - FULL RBT: Quy trình 6 bước đầy đủ → thay bằng /generate-manual-testcases-rbt
 
 # OUTPUT FORMAT
 # [Chọn 1 trong các format: CSV / Excel (.xlsx) / TXT / Markdown (.md)]

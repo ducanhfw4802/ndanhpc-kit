@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Validate toolkit and run test suites
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run toolkit validation checks
+        run: |
+          npm run check:agents
+          npm run check:antigravity
+          python3 .agents/scripts/generate_manifest.py --check
+          python3 .agents/scripts/dependency_graph.py --check
+          python3 .agents/scripts/sync_platforms.py --check
+          python3 .agents/scripts/sync_web_manifest.py --check
+
+      - name: Run test suites
+        run: |
+          npm run test:antigravity
+          npm run test:toolkit
+
+      - name: Verify security and dependency hygiene
+        run: |
+          python3 .agents/skills/vulnerability-scanner/scripts/security_scan.py . --output summary --fail-on high
+          python3 .agents/skills/vulnerability-scanner/scripts/dependency_analyzer.py .

@@ -293,8 +293,8 @@ Bạn có thể gọi các slash commands sau trong Antigravity (Gemini):
 
 | Command | Mô tả |
 |---------|--------|
-| `/fetch_jira_requirements` | Agent hỏi issue key rồi tự chạy script |
-| `/import_test_results_xray` | Agent tìm report file rồi đẩy lên Xray |
+| `/fetch-jira-requirements` | Agent hỏi issue key rồi tự chạy script |
+| `/import-test-results-xray` | Agent tìm report file rồi đẩy lên Xray |
 
 ---
 

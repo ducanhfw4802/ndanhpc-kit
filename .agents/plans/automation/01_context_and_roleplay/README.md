@@ -1,6 +1,6 @@
 # Bước 1: Khởi tạo ngữ cảnh (Context & Role-play)
 
-**Workflow:** `/generate_automation_from_testcases`
+**Workflow:** `/generate-automation-from-testcases`
 **Skill:** `qa_automation_engineer`
 
 ---

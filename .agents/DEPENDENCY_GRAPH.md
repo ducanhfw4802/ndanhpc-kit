@@ -254,15 +254,19 @@ flowchart LR
   A_backend_specialist --> S_powershell_windows
   A_backend_specialist --> S_bash_linux
   A_backend_specialist --> S_rust_pro
+  A_backend_specialist --> S_web_scraping_patterns
   A_code_archaeologist --> S_clean_code
   A_code_archaeologist --> S_simplify_code
   A_code_archaeologist --> S_code_review_checklist
+  A_code_archaeologist --> S_batch_operations
+  A_code_archaeologist --> S_code_review_graph
   A_database_architect --> S_clean_code
   A_database_architect --> S_database_design
   A_debugger --> S_clean_code
   A_debugger --> S_systematic_debugging
   A_devops_engineer --> S_clean_code
   A_devops_engineer --> S_deployment_procedures
+  A_devops_engineer --> S_docker_k8s_patterns
   A_devops_engineer --> S_server_management
   A_devops_engineer --> S_powershell_windows
   A_devops_engineer --> S_bash_linux
@@ -280,12 +284,14 @@ flowchart LR
   A_frontend_specialist --> S_web_design_guidelines
   A_frontend_specialist --> S_tailwind_patterns
   A_frontend_specialist --> S_frontend_design
+  A_frontend_specialist --> S_i18n_localization
   A_frontend_specialist --> S_lint_and_validate
   A_frontend_specialist --> S_ui_ux_pro_max
   A_frontend_ui_developer --> S_responsive_web_design
   A_frontend_ui_developer --> S_frontend_architecture
   A_frontend_ui_developer --> S_tailwind_patterns
   A_frontend_ui_developer --> S_frontend_design
+  A_frontend_ui_developer --> S_i18n_localization
   A_frontend_ui_developer --> S_web_design_guidelines
   A_frontend_ui_developer --> S_ui_ux_pro_max
   A_game_developer --> S_clean_code
@@ -308,6 +314,7 @@ flowchart LR
   A_orchestrator --> S_coordinator_mode
   A_orchestrator --> S_memory_system
   A_orchestrator --> S_context_compression
+  A_orchestrator --> S_intelligent_routing
   A_orchestrator --> S_verify_changes
   A_penetration_tester --> S_clean_code
   A_penetration_tester --> S_vulnerability_scanner

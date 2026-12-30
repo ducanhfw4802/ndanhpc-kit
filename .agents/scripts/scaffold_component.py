@@ -11,6 +11,8 @@ Usage:
 """
 
 import sys
+import re
+import json
 import argparse
 import subprocess
 from pathlib import Path
@@ -22,8 +24,19 @@ SKILLS_DIR = KIT_ROOT / "skills"
 WORKFLOWS_DIR = KIT_ROOT / "workflows"
 
 
+def normalize_slug(name: str) -> str:
+    slug = re.sub(r"[^a-z0-9-]+", "-", name.lower().replace("/", "").replace("_", "-")).strip("-")
+    if not slug:
+        raise SystemExit(f"[!] Error: Invalid component name {name!r}")
+    return slug
+
+
+def yaml_str(value: str) -> str:
+    return json.dumps(value.strip(), ensure_ascii=False)
+
+
 def scaffold_agent(name: str, description: str, skills: str, tools: str) -> None:
-    slug = name.lower().replace(" ", "-").replace("_", "-")
+    slug = normalize_slug(name)
     file_path = AGENTS_DIR / f"{slug}.md"
     if file_path.exists():
         print(f"[!] Error: Agent already exists at {file_path}")
@@ -31,7 +44,7 @@ def scaffold_agent(name: str, description: str, skills: str, tools: str) -> None
 
     content = f"""---
 name: {slug}
-description: {description}
+description: {yaml_str(description)}
 tools: {tools}
 model: inherit
 version: 1.0.0
@@ -75,7 +88,7 @@ When receiving ambiguous requests, ask questions across key dimensions before co
 
 
 def scaffold_skill(name: str, description: str, tools: str, with_script: bool) -> None:
-    slug = name.lower().replace(" ", "-").replace("_", "-")
+    slug = normalize_slug(name)
     skill_dir = SKILLS_DIR / slug
     if skill_dir.exists():
         print(f"[!] Error: Skill folder already exists at {skill_dir}")
@@ -83,11 +96,12 @@ def scaffold_skill(name: str, description: str, tools: str, with_script: bool) -
 
     skill_dir.mkdir(parents=True, exist_ok=True)
     file_path = skill_dir / "SKILL.md"
+    when_to_use = f"When working on tasks involving {slug.replace('-', ' ')} or requiring specific {slug.replace('-', ' ')} conventions."
 
     content = f"""---
 name: {slug}
-description: {description}
-when_to_use: "When working on tasks involving {name.replace('-', ' ')} or requiring specific {name.replace('-', ' ')} conventions."
+description: {yaml_str(description)}
+when_to_use: {yaml_str(when_to_use)}
 allowed-tools: {tools}
 version: 1.0.0
 ---
@@ -140,7 +154,7 @@ if __name__ == "__main__":
 
 
 def scaffold_workflow(name: str, description: str, agents: str, skills: str) -> None:
-    slug = name.lower().replace("/", "").replace(" ", "-").replace("_", "-")
+    slug = normalize_slug(name)
     file_path = WORKFLOWS_DIR / f"{slug}.md"
     if file_path.exists():
         print(f"[!] Error: Workflow already exists at {file_path}")
@@ -148,7 +162,7 @@ def scaffold_workflow(name: str, description: str, agents: str, skills: str) -> 
 
     content = f"""---
 name: {slug}
-description: {description}
+description: {yaml_str(description)}
 version: 1.0.0
 requires_agents: {agents}
 requires_skills: {skills}
@@ -177,11 +191,40 @@ $ARGUMENTS
     print(f"[SUCCESS] Created Workflow at: {file_path}")
 
 
+def update_architecture_counts() -> None:
+    arch_path = KIT_ROOT / "ARCHITECTURE.md"
+    if not arch_path.is_file():
+        return
+    counts = {
+        "Total Agents": len(list((KIT_ROOT / "agent").glob("*.md"))),
+        "Total Skills": len(list((KIT_ROOT / "skills").glob("*/SKILL.md"))),
+        "Total Workflows": len(list((KIT_ROOT / "workflows").glob("*.md"))),
+        "Total Skill Scripts": len(list((KIT_ROOT / "skills").glob("*/scripts/*.py"))),
+    }
+    text = arch_path.read_text(encoding="utf-8")
+    for label, count in counts.items():
+        text = re.sub(
+            rf"(\*\*{re.escape(label)}\*\*\s*\|\s*)\d+",
+            rf"\g<1>{count}",
+            text,
+        )
+    arch_path.write_text(text, encoding="utf-8")
+
+
 def sync_manifests() -> None:
-    print("\n[INFO] Synchronizing manifests and integrity lock...")
+    print("\n[INFO] Updating ARCHITECTURE.md counts and synchronizing manifests...")
+    scripts_dir = KIT_ROOT / "scripts"
     try:
-        subprocess.run(["npm", "run", "generate:agents"], cwd=KIT_ROOT.parent, check=True)
-        print("[SUCCESS] Manifests and SHA-256 locks updated successfully.")
+        update_architecture_counts()
+        subprocess.run([sys.executable, str(scripts_dir / "generate_manifest.py")], cwd=KIT_ROOT.parent, check=True)
+        subprocess.run([sys.executable, str(scripts_dir / "dependency_graph.py")], cwd=KIT_ROOT.parent, check=True)
+        sync_platforms = scripts_dir / "sync_platforms.py"
+        if sync_platforms.is_file() and (KIT_ROOT.parent / "AGENTS.md").is_file():
+            subprocess.run([sys.executable, str(sync_platforms), "--target", str(KIT_ROOT.parent)], cwd=KIT_ROOT.parent, check=True)
+        sync_web = scripts_dir / "sync_web_manifest.py"
+        if sync_web.is_file() and (KIT_ROOT.parent / "web" / "data" / "manifest.json").is_file():
+            subprocess.run([sys.executable, str(sync_web), "--root", str(KIT_ROOT.parent)], cwd=KIT_ROOT.parent, check=True)
+        print("[SUCCESS] Manifests, dependency graph, and SHA-256 locks updated successfully.")
     except Exception as e:
         print(f"[WARNING] Could not auto-sync manifests: {e}")
 

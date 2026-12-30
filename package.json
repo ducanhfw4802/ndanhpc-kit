@@ -38,6 +38,7 @@
     "test:toolkit": "python3 .agents/scripts/tests/test_toolkit.py",
     "verify": "python3 .agents/scripts/verify_all.py",
     "sync:platforms": "python3 .agents/scripts/sync_platforms.py",
+    "sync:web": "python3 .agents/scripts/sync_web_manifest.py",
     "manifest": "python3 .agents/scripts/generate_manifest.py",
     "deps": "python3 .agents/scripts/dependency_graph.py",
     "generate:agents": "npm run manifest && npm run deps",

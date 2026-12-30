@@ -9,7 +9,7 @@
     "read:sheet": "node sheet_reader.js --sheet",
     "write": "node sheet_writer.js",
     "write:results": "node sheet_writer.js --results",
-    "write:testdata": "node sheet_writer.js --testdata",
+    "write:append": "node sheet_writer.js --append",
     "auth:verify": "node sheet_auth.js --verify",
     "auth:setup": "node sheet_auth.js --setup",
     "test:connection": "node sheet_reader.js --help"

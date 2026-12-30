@@ -1,6 +1,6 @@
 # Master Framework for E2E Automation (Generalized)
 
-**Workflow:** `/generate_automation_from_testcases` hoặc `/generate_automation_from_ui_flow`
+**Workflow:** `/generate-automation-from-testcases` hoặc `/generate-automation-from-ui-flow`
 **Skill:** `qa_automation_engineer` + `framework_architect`
 
 ---
@@ -402,5 +402,5 @@ Mỗi framework PHẢI bao gồm các thành phần sau:
 ## Tham chiếu
 
 - **Skill chi tiết:** `.agent/skills/framework_architect/SKILL.md`
-- **Rules:** `.agent/rules/automation_rules.md`, `.agent/rules/locator_strategy.md`, `.agent/rules/api_rules.md`
-- **Workflow scaffold:** `/generate_automation_framework`
+- **Rules:** `.agents/rules/qa-testing-rules.md` (kèm skills `smart-locator`, `qa-framework-architect`)
+- **Workflow scaffold:** `/generate-automation-framework`

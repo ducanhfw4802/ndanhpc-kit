@@ -22,10 +22,21 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Verify package integrity
         run: |
+          npm run check:agents
           npm run check:antigravity
           npm run test:antigravity
+          npm run test:toolkit
+          python3 .agents/scripts/generate_manifest.py --check
+          python3 .agents/scripts/dependency_graph.py --check
+          python3 .agents/scripts/sync_platforms.py --check
+          python3 .agents/scripts/sync_web_manifest.py --check
 
       - name: Publish to NPM Registry
         run: npm publish --access public

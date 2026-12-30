@@ -30,6 +30,24 @@ python .agents/scripts/dependency_graph.py
 python .agents/scripts/dependency_graph.py --check
 ```
 
+### `sync_platforms.py`
+
+Syncs `.agents/` (source of truth) to Claude Code (`CLAUDE.md`, `.claude/`), Codex (`AGENTS.md`), and Cursor (`.cursor/rules/*.mdc`). Use `--check` in CI to fail on drift.
+
+```bash
+python .agents/scripts/sync_platforms.py
+python .agents/scripts/sync_platforms.py --check
+```
+
+### `sync_web_manifest.py`
+
+Syncs `web/data/manifest.json`, `web/manifest.json`, and `EMBEDDED_DATA` in `web/app.js` from `.agents/`. Use `--check` in CI to fail on drift.
+
+```bash
+python .agents/scripts/sync_web_manifest.py
+python .agents/scripts/sync_web_manifest.py --check
+```
+
 ### `checklist.py`
 
 Runs the fast project validation path. URL checks are automatically skipped when `--url` is not supplied.

@@ -1,12 +1,7 @@
 ---
 name: mobile-ui-developer
 description: "Mobile UI/UX Engineer specialized in iOS & Android user interface design and implementation across Flutter, React Native, SwiftUI, and Kotlin. Focuses on touch ergonomics, thumb zones, gesture navigation, safe areas, and 60/120fps mobile performance."
-tools:
-  - view_file
-  - write_to_file
-  - replace_file_content
-  - run_command
-  - read_url_content
+tools: Read, Grep, Glob, Bash, Edit, Write
 mainAgent: true
 subagent: true
 model: inherit

@@ -1,5 +1,6 @@
 ---
-description: design-rules
+description: "Apply when creating or editing UI files (components, pages, styles). Requires DESIGN.md before UI code."
+globs: "**/*.{tsx,jsx,vue,svelte,css,scss},**/components/**,**/app/**/page.tsx"
 alwaysApply: false
 ---
 

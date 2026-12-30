@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 
 function parseArgs(argv) {
   const options = {root: process.cwd(), output: null};
@@ -102,7 +103,16 @@ export function buildPlugin(root, output) {
   };
 
   fs.mkdirSync(path.join(output, 'hooks'), {recursive: true});
-  fs.copyFileSync(path.join(root, '.agents', 'hooks.json'), path.join(output, 'hooks', 'hooks.json'));
+  const hooksConfig = JSON.parse(fs.readFileSync(path.join(root, '.agents', 'hooks.json'), 'utf8'));
+  for (const event of ['PreToolUse', 'PostToolUse', 'PreInvocation', 'PostInvocation', 'Stop']) {
+    if (!Array.isArray(hooksConfig[event])) continue;
+    for (const hook of hooksConfig[event]) {
+      if (typeof hook?.command === 'string') {
+        hook.command = hook.command.replace(/\.agents[/\\]hooks[/\\]validate-tool-call\.mjs/g, 'hooks/validate-tool-call.mjs');
+      }
+    }
+  }
+  fs.writeFileSync(path.join(output, 'hooks', 'hooks.json'), `${JSON.stringify(hooksConfig, null, 2)}\n`, 'utf8');
   fs.copyFileSync(path.join(root, '.agents', 'hooks', 'validate-tool-call.mjs'), path.join(output, 'hooks', 'validate-tool-call.mjs'));
   fs.copyFileSync(path.join(root, '.agents', 'mcp_config.json'), path.join(output, 'mcp_config.example.json'));
 
@@ -117,7 +127,7 @@ export function buildPlugin(root, output) {
   return manifest;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const options = parseArgs(process.argv.slice(2));
     const manifest = buildPlugin(options.root, options.output);

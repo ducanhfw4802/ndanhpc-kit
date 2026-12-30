@@ -22,7 +22,7 @@ Khi một tính năng **KHÔNG nằm gọn trong 1 module** mà phải đi qua c
 
 ## 🚀 Quy Trình 2 Giai Đoạn
 
-### Giai đoạn 1: Phân Tích & Sinh Ma Trận (`/generate_cross_module_test_plan`)
+### Giai đoạn 1: Phân Tích & Sinh Ma Trận (`/generate-cross-module-test-plan`)
 
 | Bước | Tên | Mô tả | Chờ User? |
 |------|-----|-------|-----------|
@@ -34,7 +34,7 @@ Khi một tính năng **KHÔNG nằm gọn trong 1 module** mà phải đi qua c
 
 **Output chính:** Bảng ma trận kết hợp — sẵn sàng import Excel/Jira.
 
-### Giai đoạn 2: Sinh Test Data (`/generate_combinatorial_test_data`)
+### Giai đoạn 2: Sinh Test Data (`/generate-combinatorial-test-data`)
 
 | Mode | Khi nào dùng | Output |
 |------|-------------|--------|
@@ -63,23 +63,23 @@ Khi một tính năng **KHÔNG nằm gọn trong 1 module** mà phải đi qua c
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
 │  📋 Bước 0: Phân tích Requirements từng Module                  │
-│      Workflow: /generate_requirements_from_website (chạy N lần) │
+│      Workflow: /generate-requirements-from-website (chạy N lần) │
 │                          ↓                                       │
 │  📊 Bước 1: Phân Tích Cross-Module & Sinh Ma Trận              │
-│      Workflow: /generate_cross_module_test_plan    ← MỚI        │
+│      Workflow: /generate-cross-module-test-plan    ← MỚI        │
 │      Output: Data Flow Map + Ma trận kết hợp                    │
 │                          ↓                                       │
 │  🗃️ Bước 2: Sinh Test Data Cho Ma Trận                         │
-│      Workflow: /generate_combinatorial_test_data   ← MỚI        │
+│      Workflow: /generate-combinatorial-test-data   ← MỚI        │
 │      Output: Bộ test data (offline hoặc trên hệ thống)         │
 │                          ↓                                       │
 │  📝 Bước 3: Sinh Test Cases Chi Tiết                            │
-│      Workflow: /generate_manual_testcases_rbt (FULL RBT)        │
+│      Workflow: /generate-manual-testcases-rbt (FULL RBT)        │
 │      Input: Ma trận + Requirements                              │
 │      Output: Test cases đầy đủ                                  │
 │                          ↓                                       │
 │  🤖 Bước 4: Sinh Automation Scripts                             │
-│      Workflow: /generate_automation_from_testcases              │
+│      Workflow: /generate-automation-from-testcases              │
 │      Output: Scripts PASS stable                                │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
@@ -98,7 +98,7 @@ plans/cross-module/
 **Workflows tham chiếu:**
 
 ```
-.agent/workflows/
+.agents/workflows/
 ├── generate_cross_module_test_plan.md       ← Workflow mới: Phân tích + Ma trận
 └── generate_combinatorial_test_data.md      ← Workflow mới: Sinh test data
 ```

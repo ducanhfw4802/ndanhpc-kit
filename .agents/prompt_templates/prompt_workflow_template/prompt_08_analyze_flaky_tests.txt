@@ -1,4 +1,4 @@
-/analyze_flaky_tests
+/analyze-flaky-tests
 
 # CONTEXT
 - Framework: [Playwright (TypeScript) / Selenium (Java) / Appium (Java)]

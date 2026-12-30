@@ -4,6 +4,7 @@ version: 1.0.0
 priority: P0
 trigger: glob
 globs: "**/*.{tsx,jsx,vue,svelte,css,scss},**/components/**,**/app/**/page.tsx"
+description: Apply when creating or editing UI files (components, pages, styles). Requires DESIGN.md before UI code.
 ---
 
 # Design Rules (TIER 2) - AG Kit

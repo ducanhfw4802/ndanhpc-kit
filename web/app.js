@@ -47,7 +47,7 @@ const EMBEDDED_DATA = {
       "id": "backend-specialist",
       "name": "backend-specialist",
       "title": "Backend Development Architect",
-      "description": "Expert backend architect for Node.js, Python, and modern serverless/edge systems. Use for API development, server-side logic, database integration, and security. Triggers on backend, server, api, endpoint, database, auth.",
+      "description": "Expert backend architect for Node.js, Python, Go, and modern PHP/Laravel systems. Use for API development, server-side logic, database integration, and security. Triggers on backend, server, api, endpoint, database, auth, php, laravel.",
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
@@ -70,7 +70,8 @@ const EMBEDDED_DATA = {
         "php-patterns",
         "powershell-windows",
         "python-patterns",
-        "rust-pro"
+        "rust-pro",
+        "web-scraping-patterns"
       ],
       "path": "agent/backend-specialist.md",
       "category": "Backend & Data"
@@ -90,8 +91,10 @@ const EMBEDDED_DATA = {
         "Write"
       ],
       "skills": [
+        "batch-operations",
         "clean-code",
         "code-review-checklist",
+        "code-review-graph",
         "simplify-code"
       ],
       "path": "agent/code-archaeologist.md",
@@ -159,6 +162,7 @@ const EMBEDDED_DATA = {
         "bash-linux",
         "clean-code",
         "deployment-procedures",
+        "docker-k8s-patterns",
         "powershell-windows",
         "server-management"
       ],
@@ -232,11 +236,12 @@ const EMBEDDED_DATA = {
         "design-spec",
         "frontend-architecture",
         "frontend-design",
+        "i18n-localization",
         "lint-and-validate",
         "nextjs-react-expert",
         "tailwind-patterns",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "web-design-guidelines"
       ],
       "path": "agent/frontend-specialist.md",
       "category": "Frontend & Design"
@@ -249,19 +254,21 @@ const EMBEDDED_DATA = {
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "frontend-architecture",
         "frontend-design",
+        "i18n-localization",
         "responsive-web-design",
         "tailwind-patterns",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "web-design-guidelines"
       ],
       "path": "agent/frontend-ui-developer.md",
       "category": "Frontend & Design"
@@ -319,11 +326,12 @@ const EMBEDDED_DATA = {
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "mobile-app-ui-ux",
@@ -357,6 +365,7 @@ const EMBEDDED_DATA = {
         "clean-code",
         "context-compression",
         "coordinator-mode",
+        "intelligent-routing",
         "lint-and-validate",
         "memory-system",
         "parallel-agents",
@@ -595,19 +604,20 @@ const EMBEDDED_DATA = {
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "design-spec",
         "frontend-design",
         "mobile-design",
         "ui-ux-design-system",
-        "ux-audit-and-heuristics",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "ux-audit-and-heuristics"
       ],
       "path": "agent/ui-ux-designer.md",
       "category": "Frontend & Design"
@@ -620,17 +630,18 @@ const EMBEDDED_DATA = {
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "ui-ux-design-system",
+        "ui-ux-pro-max",
         "ux-audit-and-heuristics",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "web-design-guidelines"
       ],
       "path": "agent/ux-accessibility-reviewer.md",
       "category": "Frontend & Design"
@@ -1014,7 +1025,7 @@ const EMBEDDED_DATA = {
     {
       "id": "golang-patterns",
       "name": "golang-patterns",
-      "description": "Production-grade Go (Golang 1.22+) patterns for idiomatic backend services, concurrent pipelines, net/http & Chi/Gin/Fiber routing, error handling, pgx/sqlc database integration, and high-throughput server architecture.",
+      "description": "Master modern Go (1.22+) development. High-concurrency patterns, goroutines, channels, context propagation, clean architecture, net/http, Chi, Gin, Fiber, gRPC, pgx, and sqlc.",
       "version": "1.0.0",
       "allowedTools": [
         "Read",
@@ -1756,7 +1767,6 @@ const EMBEDDED_DATA = {
     {
       "id": "analyze-flaky-tests",
       "name": "/analyze_flaky_tests",
-      "slug": "analyze-flaky-tests",
       "description": "Phân tích và khắc phục các automation test không ổn định (flaky tests).",
       "version": "1.0.0",
       "requires": {
@@ -1776,7 +1786,6 @@ const EMBEDDED_DATA = {
     {
       "id": "analyze-requirement-document",
       "name": "/analyze_requirement_document",
-      "slug": "analyze-requirement-document",
       "description": "Phân tích requirement document (Jira/.doc) — sinh tài liệu phân tích nghiệp vụ, rủi ro, gap và test scope.",
       "version": "1.0.0",
       "requires": {
@@ -1796,7 +1805,6 @@ const EMBEDDED_DATA = {
     {
       "id": "brainstorm",
       "name": "/brainstorm",
-      "slug": "brainstorm",
       "description": "Structured brainstorming for projects and features. Explores multiple options before implementation.",
       "version": "1.0.0",
       "requires": {
@@ -1816,7 +1824,6 @@ const EMBEDDED_DATA = {
     {
       "id": "coordinate",
       "name": "/coordinate",
-      "slug": "coordinate",
       "description": "Advanced multi-agent coordination with parallel dispatch and synthesis. Use for complex tasks requiring multiple specialist perspectives.",
       "version": "1.0.0",
       "requires": {
@@ -1837,7 +1844,6 @@ const EMBEDDED_DATA = {
     {
       "id": "create",
       "name": "/create",
-      "slug": "create",
       "description": "Create new application command. Triggers App Builder skill and starts interactive dialogue with user.",
       "version": "1.0.0",
       "requires": {
@@ -1861,7 +1867,6 @@ const EMBEDDED_DATA = {
     {
       "id": "debug",
       "name": "/debug",
-      "slug": "debug",
       "description": "Debugging command. Activates DEBUG mode for systematic problem investigation.",
       "version": "1.0.0",
       "requires": {
@@ -1883,7 +1888,6 @@ const EMBEDDED_DATA = {
     {
       "id": "deploy",
       "name": "/deploy",
-      "slug": "deploy",
       "description": "Deployment command for production releases. Pre-flight checks and deployment execution.",
       "version": "1.0.0",
       "requires": {
@@ -1905,8 +1909,7 @@ const EMBEDDED_DATA = {
     {
       "id": "design-system",
       "name": "/design-system",
-      "slug": "design-system",
-      "description": "Tạo tài liệu đặc tả Design System hoàn chỉnh (phong cách, bảng màu, font chữ, layout và checklist) bằng engine định lượng UI/UX Pro Max.",
+      "description": "Generate an AI-powered design system specification (style, color palette, typography, layout, anti-patterns, and pre-delivery checklist) using UI/UX Pro Max intelligence.",
       "version": "1.0.0",
       "requires": {
         "agents": [
@@ -1927,7 +1930,6 @@ const EMBEDDED_DATA = {
     {
       "id": "enhance",
       "name": "/enhance",
-      "slug": "enhance",
       "description": "Add or update features in existing application. Used for iterative development.",
       "version": "1.0.0",
       "requires": {
@@ -1950,7 +1952,6 @@ const EMBEDDED_DATA = {
     {
       "id": "fetch-jira-requirements",
       "name": "/fetch_jira_requirements",
-      "slug": "fetch-jira-requirements",
       "description": "Lấy requirements/user stories từ Jira và lưu trữ thành tài liệu Markdown.",
       "version": "1.0.0",
       "requires": {
@@ -1970,7 +1971,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-api-tests-from-swagger",
       "name": "/generate_api_tests_from_swagger",
-      "slug": "generate-api-tests-from-swagger",
       "description": "Sinh API automation test scripts tự động từ Swagger/OpenAPI spec.",
       "version": "1.0.0",
       "requires": {
@@ -1990,7 +1990,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-application-test-plan",
       "name": "/generate_application_test_plan",
-      "slug": "generate-application-test-plan",
       "description": "Khám phá toàn diện ứng dụng web/mobile và xây dựng Test Plan chiến lược hoặc Full Test Suite.",
       "version": "1.0.0",
       "requires": {
@@ -2011,7 +2010,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-automation-framework",
       "name": "/generate_automation_framework",
-      "slug": "generate-automation-framework",
       "description": "Thiết kế và scaffold khung automation test hoàn chỉnh cho Playwright, Selenium, hoặc Appium.",
       "version": "1.0.0",
       "requires": {
@@ -2031,7 +2029,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-automation-from-testcases",
       "name": "/generate_automation_from_testcases",
-      "slug": "generate-automation-from-testcases",
       "description": "Chuyển đổi Manual Test Cases thành kịch bản Automation Test (Playwright, Selenium) theo chuẩn POM.",
       "version": "1.0.0",
       "requires": {
@@ -2052,7 +2049,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-automation-from-ui-flow",
       "name": "/generate_automation_from_ui_flow",
-      "slug": "generate-automation-from-ui-flow",
       "description": "Trực tiếp điều tra UI flow trên trình duyệt và tự động sinh mã automation test.",
       "version": "1.0.0",
       "requires": {
@@ -2073,7 +2069,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-combinatorial-test-data",
       "name": "/generate_combinatorial_test_data",
-      "slug": "generate-combinatorial-test-data",
       "description": "Sinh bộ dữ liệu kiểm thử tổ hợp (Pairwise/Orthogonal Array) từ ma trận kết hợp.",
       "version": "1.0.0",
       "requires": {
@@ -2092,7 +2087,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-cross-module-test-plan",
       "name": "/generate_cross_module_test_plan",
-      "slug": "generate-cross-module-test-plan",
       "description": "Phân tích kiểm thử tương tác đa module (Cross-Module) và sinh ma trận kết hợp Pairwise.",
       "version": "1.0.0",
       "requires": {
@@ -2112,7 +2106,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-locator",
       "name": "/generate_locator",
-      "slug": "generate-locator",
       "description": "Phân tích DOM và sinh locator bền vững, tối ưu cho Playwright, Selenium, hoặc Appium.",
       "version": "1.0.0",
       "requires": {
@@ -2132,7 +2125,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-manual-testcases-rbt",
       "name": "/generate_manual_testcases_rbt",
-      "slug": "generate-manual-testcases-rbt",
       "description": "Sinh manual test cases chất lượng cao theo quy trình AI-RBT 6 bước (Risk-Based Testing).",
       "version": "1.0.0",
       "requires": {
@@ -2152,7 +2144,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-requirements-from-website",
       "name": "/generate_requirements_from_website",
-      "slug": "generate-requirements-from-website",
       "description": "Trực tiếp duyệt website và trích xuất tài liệu Requirements / User Stories chuẩn mực.",
       "version": "1.0.0",
       "requires": {
@@ -2172,7 +2163,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-test-data",
       "name": "/generate_test_data",
-      "slug": "generate-test-data",
       "description": "Sinh tập dữ liệu test có cấu trúc, unique, traceable và phù hợp với nhiều miền giá trị.",
       "version": "1.0.0",
       "requires": {
@@ -2191,7 +2181,6 @@ const EMBEDDED_DATA = {
     {
       "id": "generate-testcases-from-requirements",
       "name": "/generate_testcases_from_requirements",
-      "slug": "generate-testcases-from-requirements",
       "description": "Sinh test cases nhanh chóng từ tài liệu requirements (Quick Mode).",
       "version": "1.0.0",
       "requires": {
@@ -2210,7 +2199,6 @@ const EMBEDDED_DATA = {
     {
       "id": "import-test-results-xray",
       "name": "/import_test_results_xray",
-      "slug": "import-test-results-xray",
       "description": "Xác thực và tự động import kết quả test execution lên Jira Xray Cloud/Server.",
       "version": "1.0.0",
       "requires": {
@@ -2229,7 +2217,6 @@ const EMBEDDED_DATA = {
     {
       "id": "orchestrate",
       "name": "/orchestrate",
-      "slug": "orchestrate",
       "description": "Coordinate multiple agents for complex tasks. Use for multi-perspective analysis, comprehensive reviews, or tasks requiring different domain expertise.",
       "version": "1.0.0",
       "requires": {
@@ -2251,7 +2238,6 @@ const EMBEDDED_DATA = {
     {
       "id": "plan",
       "name": "/plan",
-      "slug": "plan",
       "description": "Create project plan using project-planner agent. No code writing - only plan file generation.",
       "version": "1.0.0",
       "requires": {
@@ -2271,7 +2257,6 @@ const EMBEDDED_DATA = {
     {
       "id": "preview",
       "name": "/preview",
-      "slug": "preview",
       "description": "Preview server start, stop, and status check. Local development server management.",
       "version": "1.0.0",
       "requires": {
@@ -2291,7 +2276,6 @@ const EMBEDDED_DATA = {
     {
       "id": "remember",
       "name": "/remember",
-      "slug": "remember",
       "description": "Save information to persistent memory for cross-session recall. Stores preferences, conventions, decisions, and context.",
       "version": "1.0.0",
       "requires": {
@@ -2310,7 +2294,6 @@ const EMBEDDED_DATA = {
     {
       "id": "scaffold-agent",
       "name": "/scaffold-agent",
-      "slug": "scaffold-agent",
       "description": "Scaffold a new specialist AI agent for the NDANHPC Kit with compliant frontmatter, tools, philosophy, Socratic gate, and auto-registration.",
       "version": "1.0.0",
       "requires": {
@@ -2330,7 +2313,6 @@ const EMBEDDED_DATA = {
     {
       "id": "scaffold-skill",
       "name": "/scaffold-skill",
-      "slug": "scaffold-skill",
       "description": "Scaffold a new modular skill with compliant frontmatter, when_to_use triggers, allowed-tools, optional validation script, and manifest synchronization.",
       "version": "1.0.0",
       "requires": {
@@ -2351,7 +2333,6 @@ const EMBEDDED_DATA = {
     {
       "id": "status",
       "name": "/status",
-      "slug": "status",
       "description": "Display agent and project status. Progress tracking and status board.",
       "version": "1.0.0",
       "requires": {
@@ -2371,7 +2352,6 @@ const EMBEDDED_DATA = {
     {
       "id": "test",
       "name": "/test",
-      "slug": "test",
       "description": "Test generation and test running command. Creates and executes tests for code.",
       "version": "1.0.0",
       "requires": {
@@ -2391,7 +2371,6 @@ const EMBEDDED_DATA = {
     {
       "id": "verify",
       "name": "/verify",
-      "slug": "verify",
       "description": "Verify code changes work by running them. Proves through execution, not just inspection.",
       "version": "1.0.0",
       "requires": {
@@ -2413,64 +2392,64 @@ const EMBEDDED_DATA = {
     {
       "id": "code-rules",
       "name": "code-rules",
+      "description": "Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.",
       "path": "rules/code-rules.md"
     },
     {
       "id": "core-protocol",
       "name": "core-protocol",
+      "description": "The highest-priority workspace rules. How the AI loads agents/skills, skill announcement protocol, file dependency awareness, and read-understand-apply enforcement.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "The highest-priority workspace rules. How the AI loads agents/skills, skill announcement protocol, file dependency awareness, and read-understand-apply enforcement.",
       "path": "rules/core-protocol.md"
     },
     {
       "id": "design-rules",
       "name": "design-rules",
+      "description": "Apply when creating or editing UI files (components, pages, styles). Requires DESIGN.md before UI code.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "glob",
-      "version": "1.0.0",
-      "description": "Anti-slop UI design principles, purple ban enforcement, high contrast, clean typography, responsive layout contracts.",
       "path": "rules/design-rules.md"
     },
     {
       "id": "qa-testing-rules",
       "name": "qa-testing-rules",
+      "description": "Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification.",
+      "version": "1.0.0",
       "priority": "P1",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification.",
       "path": "rules/qa-testing-rules.md"
     },
     {
       "id": "quick-reference",
       "name": "quick-reference",
+      "description": "Apply when you need a fast lookup of which agents, skills, or validation scripts exist — for routing decisions or recalling the master/key components of the kit.",
+      "version": "1.0.0",
       "priority": "P2",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Apply when you need a fast lookup of which agents, skills, or validation scripts exist — for routing decisions or recalling the master/key components of the kit.",
       "path": "rules/quick-reference.md"
     },
     {
       "id": "request-routing",
       "name": "request-routing",
+      "description": "Always-active request classifier and intelligent agent auto-routing to specialist personas before responding.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "Always-active request classifier and intelligent agent auto-routing to specialist personas before responding.",
       "path": "rules/request-routing.md"
     },
     {
       "id": "universal-rules",
       "name": "universal-rules",
+      "description": "Always-active universal rules (TIER 0): multilingual handling, clean-code standard, AAA testing, security verification.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "Always-active universal rules (TIER 0): multilingual handling, clean-code standard, AAA testing, security verification.",
       "path": "rules/universal-rules.md"
     }
   ],
@@ -2480,59 +2459,6 @@ const EMBEDDED_DATA = {
     "memorySchema": "1.0.0",
     "rulesApi": "1.0.0",
     "workflowApi": "1.0.0"
-  },
-  "runtimes": {
-    "antigravity": {
-      "path": "antigravity.json",
-      "phases": {
-        "discovery": {
-          "rules": ".agents/rules",
-          "skills": ".agents/skills",
-          "workflows": ".agents/workflows"
-        },
-        "hooks": {
-          "config": ".agents/hooks.json",
-          "policy": ".agents/hooks/validate-tool-call.mjs"
-        },
-        "mcp": {
-          "cliGlobalConfig": "~/.gemini/antigravity-cli/mcp_config.json",
-          "suiteGlobalConfig": "~/.gemini/config/mcp_config.json",
-          "workspaceConfig": ".agents/mcp_config.json"
-        },
-        "orchestration": {
-          "agents": [
-            "orchestrator",
-            "project-planner",
-            "security-auditor",
-            "test-engineer"
-          ],
-          "skills": [
-            "coordinator-mode",
-            "parallel-agents",
-            "intelligent-routing",
-            "verify-changes"
-          ],
-          "workflows": [
-            "coordinate",
-            "orchestrate"
-          ]
-        },
-        "plugin": {
-          "builder": ".agents/hooks/build-plugin.mjs",
-          "defaultOutput": "dist/antigravity-plugin"
-        },
-        "validation": {
-          "doctor": ".agents/hooks/antigravity-doctor.mjs",
-          "tests": ".agents/hooks/tests"
-        }
-      },
-      "requiredCliCommands": [
-        "changelog",
-        "plugin",
-        "update"
-      ],
-      "schemaVersion": "1.0.0"
-    }
   }
 };
 
@@ -2780,7 +2706,7 @@ if (document.readyState === 'loading') {
 
 async function initData() {
   try {
-    const res = await fetch('manifest.json?v=20261018.' + Date.now());
+    const res = await fetch('data/manifest.json?v=20261019.' + Date.now());
     if (res.ok) {
       const liveData = await res.json();
       if (liveData && (Array.isArray(liveData.skills) || typeof liveData.skills === 'object')) {
@@ -2847,6 +2773,16 @@ function setupNavTabs() {
     });
   });
 
+  const btnCtaSkills = document.getElementById('btn-cta-skills');
+  if (btnCtaSkills) {
+    btnCtaSkills.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('catalog');
+      const skillFilter = document.querySelector('[data-type="skill"]');
+      if (skillFilter) skillFilter.click();
+    });
+  }
+
   const btnDoc = document.getElementById('btn-quick-doctor');
   if (btnDoc) {
     btnDoc.addEventListener('click', () => {
@@ -2881,20 +2817,56 @@ function initOverviewTab() {
   setupPreToolUseSandbox();
 }
 
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs || {})) {
+    if (value === null || value === undefined) continue;
+    if (key === 'className') node.className = value;
+    else if (key === 'style' && typeof value === 'string') node.setAttribute('style', value);
+    else if (key.startsWith('data-') || key.startsWith('aria-')) node.setAttribute(key, value);
+    else if (key === 'textContent') node.textContent = value;
+    else node.setAttribute(key, value);
+  }
+  for (const child of children) {
+    if (child === null || child === undefined || child === false) continue;
+    node.appendChild(typeof child === 'string' || typeof child === 'number' ? document.createTextNode(String(child)) : child);
+  }
+  return node;
+}
+
+function svgEl(size, stroke, strokeWidth, shapes) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', stroke);
+  svg.setAttribute('stroke-width', String(strokeWidth));
+  for (const [tag, attrs] of shapes) {
+    const shape = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) shape.setAttribute(k, String(v));
+    svg.appendChild(shape);
+  }
+  return svg;
+}
+
 function renderPhasesTimeline() {
   const container = document.getElementById('phases-timeline');
   if (!container) return;
 
   const phases = state.data.phases;
-  container.innerHTML = phases.map((p, idx) => `
-    <div class="phase-node ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
-      <div class="phase-step-badge">${p.step}</div>
-      <div class="phase-name">${p.name}</div>
-      <div class="phase-sub">${p.subtitle}</div>
-    </div>
-  `).join('');
+  const nodes = phases.map((p, idx) =>
+    el(
+      'div',
+      { className: `phase-node ${idx === 0 ? 'active' : ''}`, 'data-idx': String(idx) },
+      el('div', { className: 'phase-step-badge' }, p.step),
+      el('div', { className: 'phase-name' }, p.name),
+      el('div', { className: 'phase-sub' }, p.subtitle)
+    )
+  );
+  container.replaceChildren(...nodes);
 
-  const nodes = container.querySelectorAll('.phase-node');
   nodes.forEach(node => {
     node.addEventListener('click', () => {
       const idx = parseInt(node.dataset.idx, 10);
@@ -2913,29 +2885,70 @@ function renderPhaseDetail(phase) {
   const detailCard = document.getElementById('phase-detail-card');
   if (!detailCard) return;
 
-  detailCard.innerHTML = `
-    <div class="phase-detail-header">
-      <div class="phase-detail-title">Pha ${phase.step}: ${phase.name} — ${phase.subtitle}</div>
-      <div class="phase-detail-guarantee">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        ${phase.guarantee}
-      </div>
-    </div>
-    <div class="phase-detail-body">${phase.desc}</div>
-    <div>
-      <div style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.35rem;">Tệp tin quản lý & Hợp đồng:</div>
-      <div class="phase-files-list">
-        ${phase.files.map(f => `<span class="file-tag">${f}</span>`).join('')}
-      </div>
-    </div>
-  `;
+  detailCard.replaceChildren(
+    el(
+      'div',
+      { className: 'phase-detail-header' },
+      el('div', { className: 'phase-detail-title' }, `Pha ${phase.step}: ${phase.name} — ${phase.subtitle}`),
+      el(
+        'div',
+        { className: 'phase-detail-guarantee' },
+        svgEl(14, 'currentColor', 2, [['polyline', { points: '20 6 9 17 4 12' }]]),
+        phase.guarantee
+      )
+    ),
+    el('div', { className: 'phase-detail-body' }, phase.desc),
+    el(
+      'div',
+      {},
+      el(
+        'div',
+        { style: 'font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.35rem;' },
+        'Tệp tin quản lý & Hợp đồng:'
+      ),
+      el(
+        'div',
+        { className: 'phase-files-list' },
+        ...phase.files.map(f => el('span', { className: 'file-tag' }, f))
+      )
+    )
+  );
 }
 
-// PreToolUse Sandbox Tester
+// PreToolUse Sandbox Tester (mirrors .agents/hooks/validate-tool-call.mjs)
+function isUnixRootDelete(command) {
+  for (const segment of command.split(/[;&|\n]+/)) {
+    const match = segment.match(/^\s*(?:sudo\s+)?rm\s+(.+)$/i);
+    if (!match) continue;
+    const tokens = match[1].trim().split(/\s+/);
+    let hasRecursive = false;
+    let hasForce = false;
+    let endOfFlags = false;
+    const targets = [];
+    for (const token of tokens) {
+      if (!endOfFlags && token === '--') {
+        endOfFlags = true;
+      } else if (!endOfFlags && token.startsWith('--')) {
+        if (token === '--recursive') hasRecursive = true;
+        else if (token === '--force') hasForce = true;
+      } else if (!endOfFlags && token.startsWith('-') && token.length > 1) {
+        if (/[rR]/.test(token)) hasRecursive = true;
+        if (/f/.test(token)) hasForce = true;
+      } else {
+        targets.push(token.replace(/^['"]|['"]$/g, ''));
+      }
+    }
+    if (hasRecursive && hasForce && targets.some(t => /^\/(?:\*)?$/.test(t))) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const BLOCK_PATTERNS = [
   {
     id: 'unix-root-delete',
-    pattern: /(?:^|[;&|]\s*)(?:sudo\s+)?rm\s+(?:-[A-Za-z]*r[A-Za-z]*f[A-Za-z]*|-[A-Za-z]*f[A-Za-z]*r[A-Za-z]*)\s+(?:--\s+)?\/(?:\*|\s|$)/i,
+    test: isUnixRootDelete,
     message: 'Lệnh xóa đệ quy gốc hệ điều hành (recursive deletion of filesystem root)'
   },
   {
@@ -2963,7 +2976,8 @@ const BLOCK_PATTERNS = [
 function testPreToolUseCommand(cmd) {
   const trimmed = cmd.trim();
   for (const rule of BLOCK_PATTERNS) {
-    if (rule.pattern.test(trimmed)) {
+    const matched = typeof rule.test === 'function' ? rule.test(trimmed) : rule.pattern.test(trimmed);
+    if (matched) {
       return {
         blocked: true,
         ruleId: rule.id,
@@ -3003,24 +3017,31 @@ function setupPreToolUseSandbox() {
 
     if (res.blocked) {
       resultBox.className = 'sandbox-result blocked';
-      resultBox.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-        <div>
-          <div style="font-weight: 700; color: #991B1B;">❌ BLOCKED BY PRE-TOOL-USE GATE (Exit Code 1)</div>
-          <div style="font-size: 0.8rem; margin-top: 2px;">Quy tắc vi phạm: <strong>${res.ruleId}</strong> — ${res.reason}.</div>
-          <div style="font-size: 0.75rem; color: #B91C1C; margin-top: 4px;">Hành động này bị chặn hoàn toàn trước khi chuyển tới Antigravity Bash tool.</div>
-        </div>
-      `;
+      resultBox.replaceChildren(
+        svgEl(20, '#DC2626', 2.5, [
+          ['circle', { cx: 12, cy: 12, r: 10 }],
+          ['line', { x1: 4.93, y1: 4.93, x2: 19.07, y2: 19.07 }]
+        ]),
+        el(
+          'div',
+          {},
+          el('div', { style: 'font-weight: 700; color: #991B1B;' }, '❌ BLOCKED BY PRE-TOOL-USE GATE (Exit Code 1)'),
+          el('div', { style: 'font-size: 0.8rem; margin-top: 2px;' }, 'Quy tắc vi phạm: ', el('strong', {}, res.ruleId), ` — ${res.reason}.`),
+          el('div', { style: 'font-size: 0.75rem; color: #B91C1C; margin-top: 4px;' }, 'Hành động này bị chặn hoàn toàn trước khi chuyển tới Antigravity Bash tool.')
+        )
+      );
     } else {
       resultBox.className = 'sandbox-result allowed';
-      resultBox.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        <div>
-          <div style="font-weight: 700; color: #065F46;">✅ ALLOWED TO EXECUTE (Exit Code 0)</div>
-          <div style="font-size: 0.8rem; margin-top: 2px;">Lệnh an toàn. Không trùng khớp với bất kỳ mẫu phá hủy hệ thống nào trong chính sách.</div>
-          <div style="font-size: 0.75rem; color: #047857; margin-top: 4px;">Lệnh sẽ được chuyển tiếp an toàn tới Bash runtime kèm quyền kiểm soát của người dùng.</div>
-        </div>
-      `;
+      resultBox.replaceChildren(
+        svgEl(20, '#059669', 2.5, [['polyline', { points: '20 6 9 17 4 12' }]]),
+        el(
+          'div',
+          {},
+          el('div', { style: 'font-weight: 700; color: #065F46;' }, '✅ ALLOWED TO EXECUTE (Exit Code 0)'),
+          el('div', { style: 'font-size: 0.8rem; margin-top: 2px;' }, 'Lệnh an toàn. Không trùng khớp với bất kỳ mẫu phá hủy hệ thống nào trong chính sách.'),
+          el('div', { style: 'font-size: 0.75rem; color: #047857; margin-top: 4px;' }, 'Lệnh sẽ được chuyển tiếp an toàn tới Bash runtime kèm quyền kiểm soát của người dùng.')
+        )
+      );
     }
   }
 
@@ -3073,13 +3094,14 @@ function renderSubcatChips() {
   const subcats = ['Tất cả', ...Array.from(categories).sort()];
   state.catalog.subcat = 'all';
 
-  container.innerHTML = subcats.map((sc, i) => `
-    <button class="subcat-chip ${i === 0 ? 'active' : ''}" data-sub="${sc}">${sc}</button>
-  `).join('');
+  const subcatButtons = subcats.map((sc, i) =>
+    el('button', { className: `subcat-chip ${i === 0 ? 'active' : ''}`, 'data-sub': sc }, sc)
+  );
+  container.replaceChildren(...subcatButtons);
 
-  container.querySelectorAll('.subcat-chip').forEach(chip => {
+  subcatButtons.forEach(chip => {
     chip.addEventListener('click', () => {
-      container.querySelectorAll('.subcat-chip').forEach(c => c.classList.remove('active'));
+      subcatButtons.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
       state.catalog.subcat = chip.dataset.sub === 'Tất cả' ? 'all' : chip.dataset.sub;
       renderCatalogItems();
@@ -3112,17 +3134,24 @@ function renderCatalogItems() {
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-bottom: 0.75rem;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <div style="font-size: 1.1rem; color: var(--text-primary); font-weight: 600;">Không tìm thấy thành phần phù hợp</div>
-        <div style="font-size: 0.85rem; margin-top: 0.35rem;">Hãy thử từ khóa khác hoặc bỏ bộ lọc danh mục.</div>
-      </div>
-    `;
+    const emptySvg = svgEl(40, 'currentColor', 1.5, [
+      ['circle', { cx: 11, cy: 11, r: 8 }],
+      ['line', { x1: 21, y1: 21, x2: 16.65, y2: 16.65 }]
+    ]);
+    emptySvg.setAttribute('style', 'margin-bottom: 0.75rem;');
+    grid.replaceChildren(
+      el(
+        'div',
+        { style: 'grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: var(--text-muted);' },
+        emptySvg,
+        el('div', { style: 'font-size: 1.1rem; color: var(--text-primary); font-weight: 600;' }, 'Không tìm thấy thành phần phù hợp'),
+        el('div', { style: 'font-size: 0.85rem; margin-top: 0.35rem;' }, 'Hãy thử từ khóa khác hoặc bỏ bộ lọc danh mục.')
+      )
+    );
     return;
   }
 
-  grid.innerHTML = filtered.map(item => {
+  const cards = filtered.map(item => {
     let iconLetter = 'A';
     let iconClass = 'agent';
     let subInfo = item.category || 'Specialist Agent';
@@ -3142,56 +3171,47 @@ function renderCatalogItems() {
     }
 
     const tools = item.tools || item.allowedTools || [];
-    const tagsHtml = tools.slice(0, 4).map(t => `<span class="card-tag">${t}</span>`).join('');
+    const tagNodes = tools.slice(0, 4).map(t => el('span', { className: 'card-tag' }, t));
+    if (tools.length > 4) tagNodes.push(el('span', { className: 'card-tag' }, `+${tools.length - 4}`));
 
-    return `
-      <div class="item-card">
-        <div class="card-top">
-          <div class="card-header-line">
-            <div class="item-title-wrap">
-              <div class="item-kind-icon ${iconClass}">${iconLetter}</div>
-              <div>
-                <div class="item-name">${item.name}</div>
-                <div class="item-meta-sub">${subInfo}</div>
-              </div>
-            </div>
-            <span class="item-version-badge">v${item.version || '1.0.0'}</span>
-          </div>
-          <p class="item-desc">${item.description || 'Không có mô tả chi tiết.'}</p>
-          <div class="card-tags">
-            ${tagsHtml}
-            ${tools.length > 4 ? `<span class="card-tag">+${tools.length - 4}</span>` : ''}
-          </div>
-        </div>
-        <div class="card-actions">
-          <button class="card-btn btn-details" data-id="${item.id}" data-kind="${item.kind}">Xem chi tiết</button>
-          <button class="card-btn btn-copy-prompt" data-id="${item.id}" data-kind="${item.kind}">Copy Prompt</button>
-        </div>
-      </div>
-    `;
-  }).join('');
+    const btnDetails = el('button', { className: 'card-btn btn-details', 'data-id': item.id, 'data-kind': item.kind }, 'Xem chi tiết');
+    btnDetails.addEventListener('click', () => openDetailModal(item));
 
-  grid.querySelectorAll('.btn-details').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.id;
-      const kind = btn.dataset.kind;
-      const target = state.catalog.items.find(x => x.id === id && x.kind === kind);
-      if (target) openDetailModal(target);
+    const btnCopy = el('button', { className: 'card-btn btn-copy-prompt', 'data-id': item.id, 'data-kind': item.kind }, 'Copy Prompt');
+    btnCopy.addEventListener('click', () => {
+      copyToClipboard(generatePromptText(item));
+      showToast(`Đã sao chép prompt cho @[${item.name}]!`);
     });
-  });
 
-  grid.querySelectorAll('.btn-copy-prompt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.id;
-      const kind = btn.dataset.kind;
-      const target = state.catalog.items.find(x => x.id === id && x.kind === kind);
-      if (target) {
-        const promptText = generatePromptText(target);
-        copyToClipboard(promptText);
-        showToast(`Đã sao chép prompt cho @[${target.name}]!`);
-      }
-    });
+    return el(
+      'div',
+      { className: 'item-card' },
+      el(
+        'div',
+        { className: 'card-top' },
+        el(
+          'div',
+          { className: 'card-header-line' },
+          el(
+            'div',
+            { className: 'item-title-wrap' },
+            el('div', { className: `item-kind-icon ${iconClass}` }, iconLetter),
+            el(
+              'div',
+              {},
+              el('div', { className: 'item-name' }, item.name),
+              el('div', { className: 'item-meta-sub' }, subInfo)
+            )
+          ),
+          el('span', { className: 'item-version-badge' }, `v${item.version || '1.0.0'}`)
+        ),
+        el('p', { className: 'item-desc' }, item.description || 'Không có mô tả chi tiết.'),
+        el('div', { className: 'card-tags' }, ...tagNodes)
+      ),
+      el('div', { className: 'card-actions' }, btnDetails, btnCopy)
+    );
   });
+  grid.replaceChildren(...cards);
 }
 
 function generatePromptText(item) {
@@ -3272,7 +3292,9 @@ function openDetailModal(item) {
 
   const tools = item.tools || item.allowedTools || [];
   if (tools.length > 0) {
-    toolsBox.innerHTML = tools.map(t => `<span class="card-tag" style="color: var(--accent-cyan-light);">${t}</span>`).join('');
+    toolsBox.replaceChildren(
+      ...tools.map(t => el('span', { className: 'card-tag', style: 'color: var(--accent-cyan-light);' }, t))
+    );
     document.getElementById('modal-tools-section').style.display = 'block';
   } else {
     document.getElementById('modal-tools-section').style.display = 'none';
@@ -3280,7 +3302,9 @@ function openDetailModal(item) {
 
   const reqs = item.skills || (item.requires ? Object.values(item.requires).flat() : []);
   if (reqs.length > 0) {
-    reqBox.innerHTML = reqs.map(r => `<span class="card-tag" style="color: #059669; font-weight: 600;">${r}</span>`).join('');
+    reqBox.replaceChildren(
+      ...reqs.map(r => el('span', { className: 'card-tag', style: 'color: #059669; font-weight: 600;' }, r))
+    );
     document.getElementById('modal-requires-section').style.display = 'block';
   } else {
     document.getElementById('modal-requires-section').style.display = 'none';
@@ -3304,16 +3328,19 @@ function setupSimulatorControls() {
   const presetList = document.getElementById('preset-list');
   if (presetList) {
     const presets = state.data.presets;
-    presetList.innerHTML = Object.entries(presets).map(([k, p], idx) => `
-      <button class="preset-btn ${idx === 0 ? 'active' : ''}" data-key="${k}">
-        <span>${p.name}</span>
-        <span class="preset-agent-count">${p.agents.length} agents</span>
-      </button>
-    `).join('');
+    const presetButtons = Object.entries(presets).map(([k, p], idx) =>
+      el(
+        'button',
+        { className: `preset-btn ${idx === 0 ? 'active' : ''}`, 'data-key': k },
+        el('span', {}, p.name),
+        el('span', { className: 'preset-agent-count' }, `${p.agents.length} agents`)
+      )
+    );
+    presetList.replaceChildren(...presetButtons);
 
-    presetList.querySelectorAll('.preset-btn').forEach(btn => {
+    presetButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        presetList.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        presetButtons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         state.simulator.presetKey = btn.dataset.key;
         loadSimulatorPreset(btn.dataset.key);
@@ -3398,6 +3425,31 @@ function loadSimulatorPreset(key) {
   resetSimulator();
 }
 
+function createSimAgentCard(id, name, action) {
+  return el(
+    'div',
+    { className: 'sim-agent-card', id },
+    el(
+      'div',
+      { className: 'sim-agent-top' },
+      el('span', { className: 'sim-agent-name' }, name),
+      el('div', { className: 'sim-status-dot' })
+    ),
+    el('div', { className: 'sim-agent-action' }, action),
+    el('div', { className: 'sim-progress-bar' }, el('div', { className: 'sim-progress-fill' }))
+  );
+}
+
+function setSimButtonContent(btn, label, isPause = false) {
+  const icon = isPause
+    ? svgEl(16, 'currentColor', 2, [
+        ['rect', { x: 6, y: 4, width: 4, height: 16 }],
+        ['rect', { x: 14, y: 4, width: 4, height: 16 }]
+      ])
+    : svgEl(16, 'currentColor', 2, [['polygon', { points: '5 3 19 12 5 21 5 3' }]]);
+  btn.replaceChildren(icon, label);
+}
+
 function renderSimulatorDiagram(preset) {
   const p1Container = document.getElementById('p1-agents');
   const p2Container = document.getElementById('p2-agents');
@@ -3405,41 +3457,20 @@ function renderSimulatorDiagram(preset) {
 
   if (!p1Container || !p2Container || !p3Container) return;
 
-  p1Container.innerHTML = `
-    <div class="sim-agent-card" id="agent-planner">
-      <div class="sim-agent-top">
-        <span class="sim-agent-name">project-planner</span>
-        <div class="sim-status-dot"></div>
-      </div>
-      <div class="sim-agent-action">Khảo sát yêu cầu, khởi tạo {task-slug}.md và Socratic Gate</div>
-      <div class="sim-progress-bar"><div class="sim-progress-fill"></div></div>
-    </div>
-  `;
+  p1Container.replaceChildren(
+    createSimAgentCard('agent-planner', 'project-planner', 'Khảo sát yêu cầu, khởi tạo {task-slug}.md và Socratic Gate')
+  );
 
-  p2Container.innerHTML = preset.agents.map((agName, idx) => {
-    const actionDesc = (preset.subtasks && preset.subtasks[agName]) || `Thực thi chuyên môn cho ${agName}`;
-    return `
-      <div class="sim-agent-card" id="agent-worker-${idx}">
-        <div class="sim-agent-top">
-          <span class="sim-agent-name">${agName}</span>
-          <div class="sim-status-dot"></div>
-        </div>
-        <div class="sim-agent-action">${actionDesc}</div>
-        <div class="sim-progress-bar"><div class="sim-progress-fill"></div></div>
-      </div>
-    `;
-  }).join('');
+  p2Container.replaceChildren(
+    ...preset.agents.map((agName, idx) => {
+      const actionDesc = (preset.subtasks && preset.subtasks[agName]) || `Thực thi chuyên môn cho ${agName}`;
+      return createSimAgentCard(`agent-worker-${idx}`, agName, actionDesc);
+    })
+  );
 
-  p3Container.innerHTML = `
-    <div class="sim-agent-card" id="agent-orchestrator">
-      <div class="sim-agent-top">
-        <span class="sim-agent-name">orchestrator</span>
-        <div class="sim-status-dot"></div>
-      </div>
-      <div class="sim-agent-action">Tổng hợp báo cáo Orchestration Report, chạy security_scan.py & lint_runner.py</div>
-      <div class="sim-progress-bar"><div class="sim-progress-fill"></div></div>
-    </div>
-  `;
+  p3Container.replaceChildren(
+    createSimAgentCard('agent-orchestrator', 'orchestrator', 'Tổng hợp báo cáo Orchestration Report, chạy security_scan.py & lint_runner.py')
+  );
 }
 
 function toggleSimulatorRun() {
@@ -3454,12 +3485,7 @@ function startSimulator() {
   state.simulator.isRunning = true;
   state.simulator.step = 0;
   const startBtn = document.getElementById('btn-start-sim');
-  if (startBtn) {
-    startBtn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-      Tạm dừng mô phỏng
-    `;
-  }
+  if (startBtn) setSimButtonContent(startBtn, 'Tạm dừng mô phỏng', true);
 
   logTerminal(`[START] Bắt đầu quy trình /${state.simulator.mode} cho: ${document.getElementById('sim-task-name').textContent}`, 'info');
   advanceSimulationStep();
@@ -3469,12 +3495,7 @@ function pauseSimulator() {
   state.simulator.isRunning = false;
   clearTimeout(state.simulator.timer);
   const startBtn = document.getElementById('btn-start-sim');
-  if (startBtn) {
-    startBtn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Tiếp tục mô phỏng
-    `;
-  }
+  if (startBtn) setSimButtonContent(startBtn, 'Tiếp tục mô phỏng', false);
   logTerminal('[PAUSE] Tiến trình mô phỏng tạm dừng.', 'warning');
 }
 
@@ -3484,12 +3505,7 @@ function resetSimulator() {
   clearTimeout(state.simulator.timer);
 
   const startBtn = document.getElementById('btn-start-sim');
-  if (startBtn) {
-    startBtn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Bắt đầu mô phỏng
-    `;
-  }
+  if (startBtn) setSimButtonContent(startBtn, 'Bắt đầu mô phỏng', false);
 
   ['sim-p1', 'sim-p2', 'sim-p3'].forEach(id => {
     const el = document.getElementById(id);
@@ -3510,7 +3526,7 @@ function resetSimulator() {
 
   const term = document.getElementById('sim-terminal');
   if (term) {
-    term.innerHTML = '<div class="term-line info">[RESET] Tiến trình đã được đưa về trạng thái khởi tạo.</div>';
+    term.replaceChildren(el('div', { className: 'term-line info' }, '[RESET] Tiến trình đã được đưa về trạng thái khởi tạo.'));
   }
 }
 
@@ -3627,12 +3643,7 @@ function advanceSimulationStep() {
       showToast('Mô phỏng hoàn tất thành công!');
 
       const startBtn = document.getElementById('btn-start-sim');
-      if (startBtn) {
-        startBtn.innerHTML = `
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Chạy lại mô phỏng
-        `;
-      }
+      if (startBtn) setSimButtonContent(startBtn, 'Chạy lại mô phỏng', false);
       state.simulator.isRunning = false;
     }, speed * 1.5);
   }
@@ -3762,12 +3773,15 @@ function showToast(message) {
   const container = document.getElementById('toast-container');
   if (!container) return;
 
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F6821F" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-    <span>${message}</span>
-  `;
+  const toast = el(
+    'div',
+    { className: 'toast' },
+    svgEl(16, '#F6821F', 2.2, [
+      ['path', { d: 'M22 11.08V12a10 10 0 1 1-5.93-9.14' }],
+      ['polyline', { points: '22 4 12 14.01 9 11.01' }]
+    ]),
+    el('span', {}, message)
+  );
 
   container.appendChild(toast);
 

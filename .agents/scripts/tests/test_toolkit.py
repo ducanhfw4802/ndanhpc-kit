@@ -233,6 +233,47 @@ eval(user_input)
         self.assertLessEqual(topics, {path.name for path in (TOOLKIT / "memory").glob("*.md")})
         self.assertLessEqual(len((TOOLKIT / "memory/MEMORY.md").read_text("utf-8").splitlines()), 200)
 
+    def test_fallback_frontmatter_parses_yaml_block_lists(self):
+        raw = (
+            'name: demo-agent\n'
+            'description: "Demo: agent"\n'
+            'mainAgent: true\n'
+            'tools:\n'
+            '  - Read\n'
+            '  - Write\n'
+            'skills:\n'
+            '  - clean-code\n'
+            '  - ui-ux-pro-max\n'
+        )
+        parsed = component_registry._fallback_frontmatter(raw)
+        self.assertEqual("demo-agent", parsed["name"])
+        self.assertEqual("Demo: agent", parsed["description"])
+        self.assertIs(True, parsed["mainAgent"])
+        self.assertEqual(["Read", "Write"], parsed["tools"])
+        self.assertEqual(["clean-code", "ui-ux-pro-max"], parsed["skills"])
+
+    def test_consumer_project_memory_edit_does_not_fail_lock_validation(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "app"
+            shutil.copytree(TOOLKIT, project / ".agents", ignore=shutil.ignore_patterns("__pycache__"))
+            (project / "package.json").write_text('{"name":"consumer-app","version":"1.0.0"}', "utf-8")
+            mem = project / ".agents" / "memory" / "MEMORY.md"
+            mem.write_text(mem.read_text("utf-8") + "\n- [user] Prefer strict mode → user-preferences.md\n", "utf-8")
+            findings = validate_kit.validate(project / ".agents")
+            errors = [item for item in findings if item.severity == "error"]
+            self.assertEqual([], errors)
+
+    def test_sync_web_manifest_matches_repository(self):
+        sync_web = load_module("agkit_sync_web_manifest", SCRIPTS / "sync_web_manifest.py")
+        repo_root = TOOLKIT.parent
+        web_manifest = sync_web.build_web_manifest(repo_root)
+        expected_text = json.dumps(web_manifest, indent=2, ensure_ascii=False) + "\n"
+        self.assertEqual(expected_text, (repo_root / "web" / "data" / "manifest.json").read_text("utf-8"))
+        self.assertEqual(expected_text, (repo_root / "web" / "manifest.json").read_text("utf-8"))
+        app_js = (repo_root / "web" / "app.js").read_text("utf-8")
+        self.assertEqual(app_js, sync_web.replace_embedded_data(app_js, web_manifest))
+
     def test_sync_platforms_generates_and_detects_stale(self):
         sync = load_module("agkit_sync_platforms", SCRIPTS / "sync_platforms.py")
         with tempfile.TemporaryDirectory() as tmp:
@@ -242,22 +283,35 @@ eval(user_input)
             (root / ".agents/skills/demo").mkdir(parents=True)
             (root / ".agents/rules/core.md").write_text(
                 "---\nname: core\ntrigger: always_on\n---\n# Core\n", "utf-8")
+            (root / ".agents/rules/ui.md").write_text(
+                '---\nname: ui\ntrigger: glob\nglobs: "**/*.tsx"\ndescription: "UI rule"\n---\n# UI\n', "utf-8")
             (root / ".agents/agent/dbg.md").write_text(
-                "---\nname: dbg\ndescription: Debug things\n---\n# Dbg\n", "utf-8")
+                '---\nname: dbg\ndescription: "Debug things"\n---\n# Dbg\n', "utf-8")
             (root / ".agents/skills/demo/SKILL.md").write_text(
                 "---\nname: demo\ndescription: Demo skill\n---\n# Demo\n", "utf-8")
             argv = sys.argv
             try:
                 sys.argv = ["sync", "--target", str(root)]
                 sync.main()
-                self.assertIn("Debug things", (root / "AGENTS.md").read_text("utf-8"))
+                agents_md = (root / "AGENTS.md").read_text("utf-8")
+                self.assertIn("- `.agents/agent/dbg.md` - Debug things", agents_md)
+                self.assertNotIn('"Debug things"', agents_md)
                 self.assertIn("@AGENTS.md", (root / "CLAUDE.md").read_text("utf-8"))
                 self.assertIn("alwaysApply: true", (root / ".cursor/rules/core.mdc").read_text("utf-8"))
+                ui_mdc = (root / ".cursor/rules/ui.mdc").read_text("utf-8")
+                self.assertIn('globs: "**/*.tsx"', ui_mdc)
+                self.assertIn('description: "UI rule"', ui_mdc)
+                self.assertIn("alwaysApply: false", ui_mdc)
                 self.assertTrue((root / ".claude/skills/demo/SKILL.md").exists())
                 sys.argv = ["sync", "--target", str(root), "--check"]
                 with self.assertRaises(SystemExit) as ok:
                     sync.main()
                 self.assertEqual(ok.exception.code, 0)
+                (root / ".cursor/rules/orphan.mdc").write_text(f"{sync.MARK}\n# orphan\n", "utf-8")
+                with self.assertRaises(SystemExit) as orphan:
+                    sync.main()
+                self.assertEqual(orphan.exception.code, 1)
+                (root / ".cursor/rules/orphan.mdc").unlink()
                 (root / "AGENTS.md").write_text("old", "utf-8")
                 with self.assertRaises(SystemExit) as stale:
                     sync.main()

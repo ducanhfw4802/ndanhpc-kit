@@ -203,6 +203,10 @@ def check_python_coverage(project_path: Path) -> dict[str, Any]:
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print("Usage: python3 type_coverage.py [project_path]")
+        print("Pragmatic TypeScript and Python type-safety checker.")
+        return 0
     project_path = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     if not project_path.is_dir():
         print(json.dumps({"error": f"Directory not found: {project_path}"}))

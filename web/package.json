@@ -3,7 +3,7 @@
   "version": "2026.10.19",
   "description": "Interactive Web Portal for NDANHPC Kit - Antigravity-native AI Agent Capability Toolkit",
   "author": "ndanhpc",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

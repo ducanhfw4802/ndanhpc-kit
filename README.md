@@ -9,9 +9,9 @@
   <br>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2026.10.19-blue.svg?style=flat-square" alt="Version"></a>
   <a href=".agents/antigravity.json"><img src="https://img.shields.io/badge/runtime-Google%20Antigravity-purple.svg?style=flat-square" alt="Runtime"></a>
-  <a href="#-25-specialist-agents"><img src="https://img.shields.io/badge/agents-25%20Specialists-emerald.svg?style=flat-square" alt="Agents"></a>
-  <a href="#-67-modular-skills"><img src="https://img.shields.io/badge/skills-67%20Modular-orange.svg?style=flat-square" alt="Skills"></a>
-  <a href="#-32-workflows--slash-commands"><img src="https://img.shields.io/badge/workflows-32%20Slash%20Cmds-cyan.svg?style=flat-square" alt="Workflows"></a>
+  <a href="#-danh-mục-25-specialist-agents"><img src="https://img.shields.io/badge/agents-25%20Specialists-emerald.svg?style=flat-square" alt="Agents"></a>
+  <a href="#-tổng-quan-kiến-trúc-hệ-thống"><img src="https://img.shields.io/badge/skills-67%20Modular-orange.svg?style=flat-square" alt="Skills"></a>
+  <a href="#-các-slash-commands-nổi-bật"><img src="https://img.shields.io/badge/workflows-32%20Slash%20Cmds-cyan.svg?style=flat-square" alt="Workflows"></a>
   <a href=".agents/manifest.lock.json"><img src="https://img.shields.io/badge/integrity-SHA--256%20Locked-green.svg?style=flat-square" alt="Integrity"></a>
 </p>
 
@@ -151,7 +151,7 @@ curl -fsSL https://raw.githubusercontent.com/ducanhfw4802/ndanhpc-kit/main/insta
 Bạn có thể copy thư mục `.agents/` vào thư mục gốc của dự án:
 
 ```bash
-cp -r /opt/Apps/ndanhpc-kit/.agents /duong/dan/du-an-moi/
+cp -r /duong/dan/toi/ndanhpc-kit/.agents /duong/dan/du-an-moi/
 ```
 Mở dự án trên Antigravity — toàn bộ 25 Agents, 67 Skills, 32 Workflows và bộ quy chuẩn sẽ tự động kích hoạt ngay lập tức!
 
@@ -234,16 +234,16 @@ npm run test:toolkit
 * `/verify`: Chứng minh tính đúng đắn của code bằng thực thi kiểm chứng thực tế.
 
 ### 🧪 Nhóm QA & Automation Testing
-* `/generate_manual_testcases_rbt`: Sinh manual test cases theo quy trình AI-RBT 6 bước có đánh giá rủi ro.
-* `/generate_testcases_from_requirements`: Sinh test cases nhanh từ requirements (Quick Mode).
-* `/generate_automation_from_testcases`: Chuyển test cases manual thành script automation (Playwright/Selenium) theo chuẩn POM.
-* `/generate_automation_from_ui_flow`: Trực tiếp khảo sát giao diện trên browser và sinh code test tự động.
-* `/generate_cross_module_test_plan`: Phân tích kiểm thử tương tác đa module và sinh ma trận kết hợp Pairwise.
-* `/generate_combinatorial_test_data`: Sinh dữ liệu kiểm thử tổ hợp Pairwise/Orthogonal Array.
-* `/generate_automation_framework`: Scaffold khung tự động hóa hoàn chỉnh cho dự án.
-* `/generate_api_tests_from_swagger`: Tự động tạo bộ test API từ Swagger / OpenAPI spec.
-* `/analyze_flaky_tests`: Phân tích nguyên nhân và sửa chữa triệt để các test chạy chập chờn.
-* `/fetch_jira_requirements` & `/import_test_results_xray`: Tích hợp kéo requirement từ Jira và đẩy kết quả test lên Xray.
+* `/generate-manual-testcases-rbt`: Sinh manual test cases theo quy trình AI-RBT 6 bước có đánh giá rủi ro.
+* `/generate-testcases-from-requirements`: Sinh test cases nhanh từ requirements (Quick Mode).
+* `/generate-automation-from-testcases`: Chuyển test cases manual thành script automation (Playwright/Selenium) theo chuẩn POM.
+* `/generate-automation-from-ui-flow`: Trực tiếp khảo sát giao diện trên browser và sinh code test tự động.
+* `/generate-cross-module-test-plan`: Phân tích kiểm thử tương tác đa module và sinh ma trận kết hợp Pairwise.
+* `/generate-combinatorial-test-data`: Sinh dữ liệu kiểm thử tổ hợp Pairwise/Orthogonal Array.
+* `/generate-automation-framework`: Scaffold khung tự động hóa hoàn chỉnh cho dự án.
+* `/generate-api-tests-from-swagger`: Tự động tạo bộ test API từ Swagger / OpenAPI spec.
+* `/analyze-flaky-tests`: Phân tích nguyên nhân và sửa chữa triệt để các test chạy chập chờn.
+* `/fetch-jira-requirements` & `/import-test-results-xray`: Tích hợp kéo requirement từ Jira và đẩy kết quả test lên Xray.
 
 ---
 

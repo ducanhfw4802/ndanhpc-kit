@@ -28,13 +28,48 @@ def extract_frontmatter(path: Path) -> str:
 
 def _fallback_frontmatter(raw: str) -> dict[str, Any]:
     data: dict[str, Any] = {}
+    current_key: str | None = None
     for line in raw.splitlines():
-        if not line or line[0].isspace() or line.lstrip().startswith("#"):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
             continue
+        if line[0].isspace():
+            if current_key is not None:
+                list_match = re.match(r"^\s*-\s+(.*)$", line)
+                if list_match:
+                    item = list_match.group(1).strip().strip('"\'')
+                    existing = data.get(current_key)
+                    if not isinstance(existing, list):
+                        existing = []
+                        data[current_key] = existing
+                    existing.append(item)
+                else:
+                    map_match = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", line)
+                    if map_match:
+                        sub_key, sub_val = map_match.groups()
+                        sub_cleaned = sub_val.strip().strip('"\'')
+                        existing = data.get(current_key)
+                        if not isinstance(existing, dict):
+                            existing = {}
+                            data[current_key] = existing
+                        existing[sub_key] = sub_cleaned
+            continue
+        current_key = None
         match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
         if match:
             key, value = match.groups()
-            data[key] = value.strip().strip('"\'')
+            cleaned = value.strip()
+            if not cleaned:
+                data[key] = []
+                current_key = key
+            elif cleaned in ("true", "True"):
+                data[key] = True
+            elif cleaned in ("false", "False"):
+                data[key] = False
+            elif len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ('"', "'"):
+                data[key] = cleaned[1:-1]
+            else:
+                data[key] = cleaned
     return data
 
 

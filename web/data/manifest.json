@@ -41,7 +41,7 @@
       "id": "backend-specialist",
       "name": "backend-specialist",
       "title": "Backend Development Architect",
-      "description": "Expert backend architect for Node.js, Python, and modern serverless/edge systems. Use for API development, server-side logic, database integration, and security. Triggers on backend, server, api, endpoint, database, auth.",
+      "description": "Expert backend architect for Node.js, Python, Go, and modern PHP/Laravel systems. Use for API development, server-side logic, database integration, and security. Triggers on backend, server, api, endpoint, database, auth, php, laravel.",
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
@@ -64,7 +64,8 @@
         "php-patterns",
         "powershell-windows",
         "python-patterns",
-        "rust-pro"
+        "rust-pro",
+        "web-scraping-patterns"
       ],
       "path": "agent/backend-specialist.md",
       "category": "Backend & Data"
@@ -84,8 +85,10 @@
         "Write"
       ],
       "skills": [
+        "batch-operations",
         "clean-code",
         "code-review-checklist",
+        "code-review-graph",
         "simplify-code"
       ],
       "path": "agent/code-archaeologist.md",
@@ -153,6 +156,7 @@
         "bash-linux",
         "clean-code",
         "deployment-procedures",
+        "docker-k8s-patterns",
         "powershell-windows",
         "server-management"
       ],
@@ -226,11 +230,12 @@
         "design-spec",
         "frontend-architecture",
         "frontend-design",
+        "i18n-localization",
         "lint-and-validate",
         "nextjs-react-expert",
         "tailwind-patterns",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "web-design-guidelines"
       ],
       "path": "agent/frontend-specialist.md",
       "category": "Frontend & Design"
@@ -243,19 +248,21 @@
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "frontend-architecture",
         "frontend-design",
+        "i18n-localization",
         "responsive-web-design",
         "tailwind-patterns",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "web-design-guidelines"
       ],
       "path": "agent/frontend-ui-developer.md",
       "category": "Frontend & Design"
@@ -313,11 +320,12 @@
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "mobile-app-ui-ux",
@@ -351,6 +359,7 @@
         "clean-code",
         "context-compression",
         "coordinator-mode",
+        "intelligent-routing",
         "lint-and-validate",
         "memory-system",
         "parallel-agents",
@@ -589,19 +598,20 @@
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "design-spec",
         "frontend-design",
         "mobile-design",
         "ui-ux-design-system",
-        "ux-audit-and-heuristics",
-        "ui-ux-pro-max"
+        "ui-ux-pro-max",
+        "ux-audit-and-heuristics"
       ],
       "path": "agent/ui-ux-designer.md",
       "category": "Frontend & Design"
@@ -614,17 +624,18 @@
       "version": "1.0.0",
       "model": "inherit",
       "tools": [
-        "view_file",
-        "write_to_file",
-        "replace_file_content",
-        "run_command",
-        "read_url_content"
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "skills": [
         "ui-ux-design-system",
+        "ui-ux-pro-max",
         "ux-audit-and-heuristics",
-        "web-design-guidelines",
-        "ui-ux-pro-max"
+        "web-design-guidelines"
       ],
       "path": "agent/ux-accessibility-reviewer.md",
       "category": "Frontend & Design"
@@ -1008,7 +1019,7 @@
     {
       "id": "golang-patterns",
       "name": "golang-patterns",
-      "description": "Production-grade Go (Golang 1.22+) patterns for idiomatic backend services, concurrent pipelines, net/http & Chi/Gin/Fiber routing, error handling, pgx/sqlc database integration, and high-throughput server architecture.",
+      "description": "Master modern Go (1.22+) development. High-concurrency patterns, goroutines, channels, context propagation, clean architecture, net/http, Chi, Gin, Fiber, gRPC, pgx, and sqlc.",
       "version": "1.0.0",
       "allowedTools": [
         "Read",
@@ -1750,7 +1761,6 @@
     {
       "id": "analyze-flaky-tests",
       "name": "/analyze_flaky_tests",
-      "slug": "analyze-flaky-tests",
       "description": "Phân tích và khắc phục các automation test không ổn định (flaky tests).",
       "version": "1.0.0",
       "requires": {
@@ -1770,7 +1780,6 @@
     {
       "id": "analyze-requirement-document",
       "name": "/analyze_requirement_document",
-      "slug": "analyze-requirement-document",
       "description": "Phân tích requirement document (Jira/.doc) — sinh tài liệu phân tích nghiệp vụ, rủi ro, gap và test scope.",
       "version": "1.0.0",
       "requires": {
@@ -1790,7 +1799,6 @@
     {
       "id": "brainstorm",
       "name": "/brainstorm",
-      "slug": "brainstorm",
       "description": "Structured brainstorming for projects and features. Explores multiple options before implementation.",
       "version": "1.0.0",
       "requires": {
@@ -1810,7 +1818,6 @@
     {
       "id": "coordinate",
       "name": "/coordinate",
-      "slug": "coordinate",
       "description": "Advanced multi-agent coordination with parallel dispatch and synthesis. Use for complex tasks requiring multiple specialist perspectives.",
       "version": "1.0.0",
       "requires": {
@@ -1831,7 +1838,6 @@
     {
       "id": "create",
       "name": "/create",
-      "slug": "create",
       "description": "Create new application command. Triggers App Builder skill and starts interactive dialogue with user.",
       "version": "1.0.0",
       "requires": {
@@ -1855,7 +1861,6 @@
     {
       "id": "debug",
       "name": "/debug",
-      "slug": "debug",
       "description": "Debugging command. Activates DEBUG mode for systematic problem investigation.",
       "version": "1.0.0",
       "requires": {
@@ -1877,7 +1882,6 @@
     {
       "id": "deploy",
       "name": "/deploy",
-      "slug": "deploy",
       "description": "Deployment command for production releases. Pre-flight checks and deployment execution.",
       "version": "1.0.0",
       "requires": {
@@ -1899,8 +1903,7 @@
     {
       "id": "design-system",
       "name": "/design-system",
-      "slug": "design-system",
-      "description": "Tạo tài liệu đặc tả Design System hoàn chỉnh (phong cách, bảng màu, font chữ, layout và checklist) bằng engine định lượng UI/UX Pro Max.",
+      "description": "Generate an AI-powered design system specification (style, color palette, typography, layout, anti-patterns, and pre-delivery checklist) using UI/UX Pro Max intelligence.",
       "version": "1.0.0",
       "requires": {
         "agents": [
@@ -1921,7 +1924,6 @@
     {
       "id": "enhance",
       "name": "/enhance",
-      "slug": "enhance",
       "description": "Add or update features in existing application. Used for iterative development.",
       "version": "1.0.0",
       "requires": {
@@ -1944,7 +1946,6 @@
     {
       "id": "fetch-jira-requirements",
       "name": "/fetch_jira_requirements",
-      "slug": "fetch-jira-requirements",
       "description": "Lấy requirements/user stories từ Jira và lưu trữ thành tài liệu Markdown.",
       "version": "1.0.0",
       "requires": {
@@ -1964,7 +1965,6 @@
     {
       "id": "generate-api-tests-from-swagger",
       "name": "/generate_api_tests_from_swagger",
-      "slug": "generate-api-tests-from-swagger",
       "description": "Sinh API automation test scripts tự động từ Swagger/OpenAPI spec.",
       "version": "1.0.0",
       "requires": {
@@ -1984,7 +1984,6 @@
     {
       "id": "generate-application-test-plan",
       "name": "/generate_application_test_plan",
-      "slug": "generate-application-test-plan",
       "description": "Khám phá toàn diện ứng dụng web/mobile và xây dựng Test Plan chiến lược hoặc Full Test Suite.",
       "version": "1.0.0",
       "requires": {
@@ -2005,7 +2004,6 @@
     {
       "id": "generate-automation-framework",
       "name": "/generate_automation_framework",
-      "slug": "generate-automation-framework",
       "description": "Thiết kế và scaffold khung automation test hoàn chỉnh cho Playwright, Selenium, hoặc Appium.",
       "version": "1.0.0",
       "requires": {
@@ -2025,7 +2023,6 @@
     {
       "id": "generate-automation-from-testcases",
       "name": "/generate_automation_from_testcases",
-      "slug": "generate-automation-from-testcases",
       "description": "Chuyển đổi Manual Test Cases thành kịch bản Automation Test (Playwright, Selenium) theo chuẩn POM.",
       "version": "1.0.0",
       "requires": {
@@ -2046,7 +2043,6 @@
     {
       "id": "generate-automation-from-ui-flow",
       "name": "/generate_automation_from_ui_flow",
-      "slug": "generate-automation-from-ui-flow",
       "description": "Trực tiếp điều tra UI flow trên trình duyệt và tự động sinh mã automation test.",
       "version": "1.0.0",
       "requires": {
@@ -2067,7 +2063,6 @@
     {
       "id": "generate-combinatorial-test-data",
       "name": "/generate_combinatorial_test_data",
-      "slug": "generate-combinatorial-test-data",
       "description": "Sinh bộ dữ liệu kiểm thử tổ hợp (Pairwise/Orthogonal Array) từ ma trận kết hợp.",
       "version": "1.0.0",
       "requires": {
@@ -2086,7 +2081,6 @@
     {
       "id": "generate-cross-module-test-plan",
       "name": "/generate_cross_module_test_plan",
-      "slug": "generate-cross-module-test-plan",
       "description": "Phân tích kiểm thử tương tác đa module (Cross-Module) và sinh ma trận kết hợp Pairwise.",
       "version": "1.0.0",
       "requires": {
@@ -2106,7 +2100,6 @@
     {
       "id": "generate-locator",
       "name": "/generate_locator",
-      "slug": "generate-locator",
       "description": "Phân tích DOM và sinh locator bền vững, tối ưu cho Playwright, Selenium, hoặc Appium.",
       "version": "1.0.0",
       "requires": {
@@ -2126,7 +2119,6 @@
     {
       "id": "generate-manual-testcases-rbt",
       "name": "/generate_manual_testcases_rbt",
-      "slug": "generate-manual-testcases-rbt",
       "description": "Sinh manual test cases chất lượng cao theo quy trình AI-RBT 6 bước (Risk-Based Testing).",
       "version": "1.0.0",
       "requires": {
@@ -2146,7 +2138,6 @@
     {
       "id": "generate-requirements-from-website",
       "name": "/generate_requirements_from_website",
-      "slug": "generate-requirements-from-website",
       "description": "Trực tiếp duyệt website và trích xuất tài liệu Requirements / User Stories chuẩn mực.",
       "version": "1.0.0",
       "requires": {
@@ -2166,7 +2157,6 @@
     {
       "id": "generate-test-data",
       "name": "/generate_test_data",
-      "slug": "generate-test-data",
       "description": "Sinh tập dữ liệu test có cấu trúc, unique, traceable và phù hợp với nhiều miền giá trị.",
       "version": "1.0.0",
       "requires": {
@@ -2185,7 +2175,6 @@
     {
       "id": "generate-testcases-from-requirements",
       "name": "/generate_testcases_from_requirements",
-      "slug": "generate-testcases-from-requirements",
       "description": "Sinh test cases nhanh chóng từ tài liệu requirements (Quick Mode).",
       "version": "1.0.0",
       "requires": {
@@ -2204,7 +2193,6 @@
     {
       "id": "import-test-results-xray",
       "name": "/import_test_results_xray",
-      "slug": "import-test-results-xray",
       "description": "Xác thực và tự động import kết quả test execution lên Jira Xray Cloud/Server.",
       "version": "1.0.0",
       "requires": {
@@ -2223,7 +2211,6 @@
     {
       "id": "orchestrate",
       "name": "/orchestrate",
-      "slug": "orchestrate",
       "description": "Coordinate multiple agents for complex tasks. Use for multi-perspective analysis, comprehensive reviews, or tasks requiring different domain expertise.",
       "version": "1.0.0",
       "requires": {
@@ -2245,7 +2232,6 @@
     {
       "id": "plan",
       "name": "/plan",
-      "slug": "plan",
       "description": "Create project plan using project-planner agent. No code writing - only plan file generation.",
       "version": "1.0.0",
       "requires": {
@@ -2265,7 +2251,6 @@
     {
       "id": "preview",
       "name": "/preview",
-      "slug": "preview",
       "description": "Preview server start, stop, and status check. Local development server management.",
       "version": "1.0.0",
       "requires": {
@@ -2285,7 +2270,6 @@
     {
       "id": "remember",
       "name": "/remember",
-      "slug": "remember",
       "description": "Save information to persistent memory for cross-session recall. Stores preferences, conventions, decisions, and context.",
       "version": "1.0.0",
       "requires": {
@@ -2304,7 +2288,6 @@
     {
       "id": "scaffold-agent",
       "name": "/scaffold-agent",
-      "slug": "scaffold-agent",
       "description": "Scaffold a new specialist AI agent for the NDANHPC Kit with compliant frontmatter, tools, philosophy, Socratic gate, and auto-registration.",
       "version": "1.0.0",
       "requires": {
@@ -2324,7 +2307,6 @@
     {
       "id": "scaffold-skill",
       "name": "/scaffold-skill",
-      "slug": "scaffold-skill",
       "description": "Scaffold a new modular skill with compliant frontmatter, when_to_use triggers, allowed-tools, optional validation script, and manifest synchronization.",
       "version": "1.0.0",
       "requires": {
@@ -2345,7 +2327,6 @@
     {
       "id": "status",
       "name": "/status",
-      "slug": "status",
       "description": "Display agent and project status. Progress tracking and status board.",
       "version": "1.0.0",
       "requires": {
@@ -2365,7 +2346,6 @@
     {
       "id": "test",
       "name": "/test",
-      "slug": "test",
       "description": "Test generation and test running command. Creates and executes tests for code.",
       "version": "1.0.0",
       "requires": {
@@ -2385,7 +2365,6 @@
     {
       "id": "verify",
       "name": "/verify",
-      "slug": "verify",
       "description": "Verify code changes work by running them. Proves through execution, not just inspection.",
       "version": "1.0.0",
       "requires": {
@@ -2407,64 +2386,64 @@
     {
       "id": "code-rules",
       "name": "code-rules",
+      "description": "Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Apply when writing, building, refactoring, or fixing code — project-type agent routing, the Socratic Gate, Plan Mode phases, and the final checklist/scripts. Skip for pure questions or text-only responses.",
       "path": "rules/code-rules.md"
     },
     {
       "id": "core-protocol",
       "name": "core-protocol",
+      "description": "The highest-priority workspace rules. How the AI loads agents/skills, skill announcement protocol, file dependency awareness, and read-understand-apply enforcement.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "The highest-priority workspace rules. How the AI loads agents/skills, skill announcement protocol, file dependency awareness, and read-understand-apply enforcement.",
       "path": "rules/core-protocol.md"
     },
     {
       "id": "design-rules",
       "name": "design-rules",
+      "description": "Apply when creating or editing UI files (components, pages, styles). Requires DESIGN.md before UI code.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "glob",
-      "version": "1.0.0",
-      "description": "Anti-slop UI design principles, purple ban enforcement, high contrast, clean typography, responsive layout contracts.",
       "path": "rules/design-rules.md"
     },
     {
       "id": "qa-testing-rules",
       "name": "qa-testing-rules",
+      "description": "Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification.",
+      "version": "1.0.0",
       "priority": "P1",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification.",
       "path": "rules/qa-testing-rules.md"
     },
     {
       "id": "quick-reference",
       "name": "quick-reference",
+      "description": "Apply when you need a fast lookup of which agents, skills, or validation scripts exist — for routing decisions or recalling the master/key components of the kit.",
+      "version": "1.0.0",
       "priority": "P2",
       "trigger": "model_decision",
-      "version": "1.0.0",
-      "description": "Apply when you need a fast lookup of which agents, skills, or validation scripts exist — for routing decisions or recalling the master/key components of the kit.",
       "path": "rules/quick-reference.md"
     },
     {
       "id": "request-routing",
       "name": "request-routing",
+      "description": "Always-active request classifier and intelligent agent auto-routing to specialist personas before responding.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "Always-active request classifier and intelligent agent auto-routing to specialist personas before responding.",
       "path": "rules/request-routing.md"
     },
     {
       "id": "universal-rules",
       "name": "universal-rules",
+      "description": "Always-active universal rules (TIER 0): multilingual handling, clean-code standard, AAA testing, security verification.",
+      "version": "1.0.0",
       "priority": "P0",
       "trigger": "always_on",
-      "version": "1.0.0",
-      "description": "Always-active universal rules (TIER 0): multilingual handling, clean-code standard, AAA testing, security verification.",
       "path": "rules/universal-rules.md"
     }
   ],
@@ -2474,58 +2453,5 @@
     "memorySchema": "1.0.0",
     "rulesApi": "1.0.0",
     "workflowApi": "1.0.0"
-  },
-  "runtimes": {
-    "antigravity": {
-      "path": "antigravity.json",
-      "phases": {
-        "discovery": {
-          "rules": ".agents/rules",
-          "skills": ".agents/skills",
-          "workflows": ".agents/workflows"
-        },
-        "hooks": {
-          "config": ".agents/hooks.json",
-          "policy": ".agents/hooks/validate-tool-call.mjs"
-        },
-        "mcp": {
-          "cliGlobalConfig": "~/.gemini/antigravity-cli/mcp_config.json",
-          "suiteGlobalConfig": "~/.gemini/config/mcp_config.json",
-          "workspaceConfig": ".agents/mcp_config.json"
-        },
-        "orchestration": {
-          "agents": [
-            "orchestrator",
-            "project-planner",
-            "security-auditor",
-            "test-engineer"
-          ],
-          "skills": [
-            "coordinator-mode",
-            "parallel-agents",
-            "intelligent-routing",
-            "verify-changes"
-          ],
-          "workflows": [
-            "coordinate",
-            "orchestrate"
-          ]
-        },
-        "plugin": {
-          "builder": ".agents/hooks/build-plugin.mjs",
-          "defaultOutput": "dist/antigravity-plugin"
-        },
-        "validation": {
-          "doctor": ".agents/hooks/antigravity-doctor.mjs",
-          "tests": ".agents/hooks/tests"
-        }
-      },
-      "requiredCliCommands": [
-        "changelog",
-        "plugin",
-        "update"
-      ],
-      "schemaVersion": "1.0.0"
-    }
   }
 }

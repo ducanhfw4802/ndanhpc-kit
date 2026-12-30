@@ -7,7 +7,7 @@
 > Dùng khi bạn đang sử dụng **Antigravity** (Google Gemini plugin).
 
 ```
-/generate_cross_module_test_plan
+/generate-cross-module-test-plan
 
 Tính năng: [Tên tính năng, VD: "Biên bản thanh toán cho đối tác"]
 URL: [https://your-app.com]
@@ -61,7 +61,7 @@ Output dạng bảng Markdown, sẵn sàng copy sang Excel.
 ### Bước 1: Phân tích Cross-Module & Sinh Ma Trận
 
 ```
-/generate_cross_module_test_plan
+/generate-cross-module-test-plan
 
 Tính năng: Biên bản thanh toán cho đối tác
 URL: https://example.com/partners
@@ -79,7 +79,7 @@ URL: https://example.com/partners
 ### Bước 2: Sinh Test Data cho Ma Trận
 
 ```
-/generate_combinatorial_test_data
+/generate-combinatorial-test-data
 
 Ma trận: [paste bảng ma trận từ Bước 1]
 Mode: GENERATE (hoặc PIPELINE nếu muốn tạo data thật trên hệ thống)
@@ -95,7 +95,7 @@ Format: json (hoặc: csv, markdown, typescript)
 ### Bước 3: Sinh Test Cases (Tùy chọn)
 
 ```
-/generate_manual_testcases_rbt
+/generate-manual-testcases-rbt
 
 Requirements: [paste requirements + ma trận kết hợp từ Bước 1]
 ```
@@ -107,7 +107,7 @@ Requirements: [paste requirements + ma trận kết hợp từ Bước 1]
 ### Bước 4: Sinh Automation Scripts (Tùy chọn)
 
 ```
-/generate_automation_from_testcases
+/generate-automation-from-testcases
 
 URL: https://example.com
 Test cases: [paste test cases từ Bước 3]
@@ -171,7 +171,7 @@ Modules:
 
 | Tình huống | Dùng workflow nào? |
 |------------|-------------------|
-| Test 1 module đơn lẻ, form đơn giản | `/generate_manual_testcases_rbt` hoặc `/generate_testcases_from_requirements` |
-| Nhiều modules nhưng **độc lập** (không ảnh hưởng lẫn nhau) | `/generate_application_test_plan` |
-| Nhiều modules **nối tiếp**, output phụ thuộc **bộ kết hợp** | ✅ `/generate_cross_module_test_plan` ← **Dùng workflow này** |
-| Chỉ cần test data cho 1 form | `/generate_test_data` |
+| Test 1 module đơn lẻ, form đơn giản | `/generate-manual-testcases-rbt` hoặc `/generate-testcases-from-requirements` |
+| Nhiều modules nhưng **độc lập** (không ảnh hưởng lẫn nhau) | `/generate-application-test-plan` |
+| Nhiều modules **nối tiếp**, output phụ thuộc **bộ kết hợp** | ✅ `/generate-cross-module-test-plan` ← **Dùng workflow này** |
+| Chỉ cần test data cho 1 form | `/generate-test-data` |

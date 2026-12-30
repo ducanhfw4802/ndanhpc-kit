@@ -1,23 +1,20 @@
 {
-  "name": "antigravity-testing-kit",
+  "name": "ndanhpc-kit-excel-converter",
   "version": "1.0.0",
-  "description": "👋 Chào mừng bạn đến với **Antigravity Testing Kit**!",
-  "main": "index.js",
+  "description": "Convert Markdown Test Cases to Excel (.xlsx) for NDANHPC Kit",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "convert": "node md_to_xlsx.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anhtester/antigravity-testing-kit.git"
+    "url": "git+https://github.com/ducanhfw4802/ndanhpc-kit.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/anhtester/antigravity-testing-kit/issues"
-  },
-  "homepage": "https://github.com/anhtester/antigravity-testing-kit#readme",
+  "license": "MIT",
   "dependencies": {
     "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

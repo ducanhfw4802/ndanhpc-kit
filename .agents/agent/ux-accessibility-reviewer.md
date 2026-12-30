@@ -1,12 +1,7 @@
 ---
 name: ux-accessibility-reviewer
 description: "Specialist in WCAG 2.2 accessibility and UX usability audits. Evaluates color contrast, screen reader compatibility, keyboard navigation, touch target dimensions, form friction, and Nielsen's 10 usability heuristics."
-tools:
-  - view_file
-  - write_to_file
-  - replace_file_content
-  - run_command
-  - read_url_content
+tools: Read, Grep, Glob, Bash, Edit, Write
 mainAgent: true
 subagent: true
 model: inherit

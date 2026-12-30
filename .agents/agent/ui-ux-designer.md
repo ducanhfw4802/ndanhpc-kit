@@ -1,12 +1,7 @@
 ---
 name: ui-ux-designer
 description: "Expert UI/UX Designer specialized in user research, wireframing, design tokens, visual hierarchy, Figma-to-code, interactive component specifications, and user experience auditing for web and mobile apps."
-tools:
-  - view_file
-  - write_to_file
-  - replace_file_content
-  - run_command
-  - read_url_content
+tools: Read, Grep, Glob, Bash, Edit, Write
 mainAgent: true
 subagent: true
 model: inherit

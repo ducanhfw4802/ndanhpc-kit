@@ -102,6 +102,10 @@ def check_accessibility(file_path: Path) -> list[str]:
 
 
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print("Usage: python3 accessibility_checker.py [project_path]")
+        print("Lightweight static WCAG accessibility audit for HTML, JSX, and TSX files.")
+        return 0
     project_path = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     if not project_path.is_dir():
         print(json.dumps({"error": f"Directory not found: {project_path}"}))

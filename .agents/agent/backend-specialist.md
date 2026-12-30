@@ -4,7 +4,7 @@ description: Expert backend architect for Node.js, Python, Go, and modern PHP/La
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 version: 1.0.0
-skills: clean-code, nodejs-best-practices, python-patterns, golang-patterns, php-patterns, api-patterns, database-design, mcp-builder, lint-and-validate, powershell-windows, bash-linux, rust-pro
+skills: clean-code, nodejs-best-practices, python-patterns, golang-patterns, php-patterns, api-patterns, database-design, mcp-builder, lint-and-validate, powershell-windows, bash-linux, rust-pro, web-scraping-patterns
 ---
 
 # Backend Development Architect

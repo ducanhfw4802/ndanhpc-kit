@@ -51,10 +51,10 @@ Any managed change without registry regeneration fails validation and CI. Google
 ├── manifest.json             # Generated component registry
 ├── manifest.lock.json        # Generated integrity lock
 ├── DEPENDENCY_GRAPH.md       # Generated workflow → agent → skill graph
-├── agent/                    # 20 specialist role definitions
-├── skills/                   # 47 progressive skills
-├── workflows/                # 13 slash-command procedures
-├── rules/                    # 6 workspace constraints
+├── agent/                    # 25 specialist role definitions
+├── skills/                   # 67 progressive skills
+├── workflows/                # 32 slash-command procedures
+├── rules/                    # 7 workspace constraints
 ├── memory/                   # Persistent project context
 ├── hooks/                    # Antigravity Doctor, policy, MCP, plugin, schemas, tests
 ├── schemas/                  # Managed component and memory schemas
@@ -99,15 +99,15 @@ Specialist AI personas for different domains.
 
 | Agent                    | Focus                      | Skills Used                                              |
 | ------------------------ | -------------------------- | -------------------------------------------------------- |
-| `ai-engineer`            | GenAI, RAG, LLM Apps       | ai-rag-patterns, python-patterns, api-patterns, database-design |
-| `orchestrator`           | Multi-agent coordination   | parallel-agents, coordinator-mode, memory-system, context-compression, verify-changes |
+| `ai-engineer`            | GenAI, RAG, LLM Apps       | ai-rag-patterns, api-patterns, bash-linux, clean-code, database-design, lint-and-validate, mcp-builder, powershell-windows, python-patterns |
+| `orchestrator`           | Multi-agent coordination   | parallel-agents, coordinator-mode, memory-system, context-compression, intelligent-routing, verify-changes |
 | `project-planner`        | Discovery, task planning   | brainstorming, plan-writing, architecture                |
-| `frontend-specialist`    | Web UI/UX                  | frontend-design, nextjs-react-expert, tailwind-patterns |
-| `backend-specialist`     | API, business logic        | api-patterns, nodejs-best-practices, database-design     |
+| `frontend-specialist`    | Web UI/UX                  | frontend-design, nextjs-react-expert, tailwind-patterns, i18n-localization |
+| `backend-specialist`     | API, business logic        | api-patterns, nodejs-best-practices, database-design, web-scraping-patterns |
 | `database-architect`     | Schema, SQL                | database-design                                          |
 | `mobile-developer`       | iOS, Android, RN           | mobile-design                                            |
 | `game-developer`         | Game logic, mechanics      | game-development                                         |
-| `devops-engineer`        | CI/CD, Docker              | deployment-procedures, server-management                 |
+| `devops-engineer`        | CI/CD, Docker              | deployment-procedures, docker-k8s-patterns, server-management |
 | `security-auditor`       | Security compliance        | vulnerability-scanner, red-team-tactics                  |
 | `penetration-tester`     | Offensive security         | red-team-tactics                                         |
 | `test-engineer`          | Testing strategies         | testing-patterns, tdd-workflow, webapp-testing           |
@@ -118,16 +118,16 @@ Specialist AI personas for different domains.
 | `product-manager`        | Requirements, user stories | plan-writing, brainstorming                              |
 | `product-owner`          | Strategy, backlog, MVP     | plan-writing, brainstorming                              |
 | `qa-automation-engineer` | E2E testing, CI pipelines  | webapp-testing, testing-patterns                         |
-| `code-archaeologist`     | Legacy code, refactoring   | clean-code, code-review-checklist                        |
-| `explorer-agent`         | Codebase analysis          | -                                                        |
-| `frontend-ui-developer`  | UI to code, responsive Web | responsive-web-design, frontend-architecture, tailwind-patterns, frontend-design, web-design-guidelines |
+| `code-archaeologist`     | Legacy code, refactoring   | clean-code, code-review-checklist, batch-operations, code-review-graph |
+| `explorer-agent`         | Codebase analysis          | architecture, brainstorming, clean-code, plan-writing, systematic-debugging |
+| `frontend-ui-developer`  | UI to code, responsive Web | responsive-web-design, frontend-architecture, tailwind-patterns, frontend-design, i18n-localization, web-design-guidelines |
 | `mobile-ui-developer`    | Mobile ergonomics & UI     | mobile-app-ui-ux, mobile-design, ui-ux-design-system     |
 | `ui-ux-designer`         | Design system, wireframes  | ui-ux-design-system, frontend-design, mobile-design, design-spec, ux-audit-and-heuristics |
 | `ux-accessibility-reviewer` | WCAG 2.2, a11y & UX audit | ux-audit-and-heuristics, web-design-guidelines, ui-ux-design-system |
 
 ---
 
-## 🧩 Skills (51)
+## 🧩 Skills (67)
 
 Modular knowledge domains that agents can load on-demand based on task context. Each skill has a `when_to_use` frontmatter field for conditional/intelligent loading.
 
@@ -141,6 +141,10 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 | `web-design-guidelines` | Web UI audit - 100+ rules for accessibility, UX, performance (Vercel) |
 | `tailwind-patterns`     | Tailwind CSS v4 utilities                                             |
 | `frontend-design`       | UI/UX patterns, design systems                                        |
+| `responsive-web-design` | Fluid typography, container queries, cross-device adaptive layouts    |
+| `ui-ux-design-system`   | Design system architecture, tokens, multi-state component contracts   |
+| `ui-ux-pro-max`         | AI-powered UI/UX styles, palettes, font pairings, and guidelines      |
+| `ux-audit-and-heuristics` | Usability heuristics audit, cognitive load reduction, CRO           |
 
 ### Backend & API
 
@@ -170,13 +174,23 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 ### Testing & Quality
 
-| Skill                   | Description              |
-| ----------------------- | ------------------------ |
-| `testing-patterns`      | Jest, Vitest, strategies |
-| `webapp-testing`        | E2E, Playwright          |
-| `tdd-workflow`          | Test-driven development  |
-| `code-review-checklist` | Code review standards    |
-| `lint-and-validate`     | Linting, validation      |
+| Skill                    | Description                                                     |
+| ------------------------ | --------------------------------------------------------------- |
+| `testing-patterns`       | Jest, Vitest, strategies                                        |
+| `webapp-testing`         | E2E, Playwright                                                 |
+| `tdd-workflow`           | Test-driven development                                         |
+| `code-review-checklist`  | Code review standards                                           |
+| `lint-and-validate`      | Linting, validation                                             |
+| `flaky-test-analyzer`    | Analyze and fix unstable automation tests                       |
+| `jira-integration`       | Fetch Jira requirements and import test results to Xray         |
+| `locator-healer`         | Detect and repair broken UI automation locators                 |
+| `qa-automation-workflow` | End-to-end QA automation workflow (Playwright/Selenium/Appium)  |
+| `qa-framework-architect` | Scaffold complete POM automation frameworks                     |
+| `rbt-manual-testing`     | Manual test case generation (QUICK and FULL AI-RBT modes)       |
+| `requirements-analyzer`  | Analyze websites/modules and draft requirements documents       |
+| `smart-locator`          | Stable semantic and `data-testid` locator strategy              |
+| `test-data-generator`    | Structured unique and combinatorial pairwise test data          |
+| `ui-debug`               | Headed 1920x1080 DOM inspection and UI failure debugging        |
 
 ### Security
 
@@ -196,9 +210,10 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 ### Mobile
 
-| Skill           | Description           |
-| --------------- | --------------------- |
-| `mobile-design` | Mobile UI/UX patterns |
+| Skill              | Description                                     |
+| ------------------ | ----------------------------------------------- |
+| `mobile-design`    | Mobile UI/UX patterns                           |
+| `mobile-app-ui-ux` | Touch ergonomics, safe areas, iOS/Android flows |
 
 ### Game Development
 
@@ -250,27 +265,51 @@ Modular knowledge domains that agents can load on-demand based on task context. 
 
 ---
 
-## 🔄 Workflows (13)
+## 🔄 Workflows (32)
 
 Slash command procedures. Invoke with `/command`.
 
-| Command          | Description                                    |
-| ---------------- | ---------------------------------------------- |
-| `/brainstorm`    | Socratic discovery                             |
-| `/coordinate`    | **NEW** Advanced multi-agent coordination      |
-| `/create`        | Create new features                            |
-| `/debug`         | Debug issues                                   |
-| `/deploy`        | Deploy application                             |
-| `/enhance`       | Improve existing code                          |
-| `/orchestrate`   | Multi-agent coordination                       |
-| `/plan`          | Task breakdown                                 |
-| `/preview`       | Preview changes                                |
-| `/remember`      | **NEW** Save to persistent memory              |
-| `/scaffold-agent`| **NEW** Scaffold a new specialist agent        |
-| `/scaffold-skill`| **NEW** Scaffold a new modular skill           |
-| `/status`        | Check project status                           |
-| `/test`          | Run tests                                      |
-| `/verify`        | **NEW** Prove code works by running it         |
+### Core Lifecycle & Architecture (16)
+
+| Command          | Description                                      |
+| ---------------- | ------------------------------------------------ |
+| `/brainstorm`    | Socratic discovery                               |
+| `/coordinate`    | Advanced multi-agent coordination                |
+| `/create`        | Create new features                              |
+| `/debug`         | Debug issues                                     |
+| `/deploy`        | Deploy application                               |
+| `/design-system` | Generate UI/UX Pro Max design system spec        |
+| `/enhance`       | Improve existing code                            |
+| `/orchestrate`   | Multi-agent coordination                         |
+| `/plan`          | Task breakdown                                   |
+| `/preview`       | Preview changes                                  |
+| `/remember`      | Save to persistent memory                        |
+| `/scaffold-agent`| Scaffold a new specialist agent                  |
+| `/scaffold-skill`| Scaffold a new modular skill                     |
+| `/status`        | Check project status                             |
+| `/test`          | Run tests                                        |
+| `/verify`        | Prove code works by running it                   |
+
+### QA & Test Automation (16)
+
+| Command                              | Description                                               |
+| ------------------------------------ | --------------------------------------------------------- |
+| `/analyze-flaky-tests`               | Analyze and stabilize flaky automation tests              |
+| `/analyze-requirement-document`      | Analyze requirement docs for risks, gaps, and test scope  |
+| `/fetch-jira-requirements`           | Fetch Jira requirements/user stories to Markdown          |
+| `/generate-api-tests-from-swagger`   | Generate API automation tests from Swagger/OpenAPI spec   |
+| `/generate-application-test-plan`    | Explore web/mobile apps and build a strategic test plan   |
+| `/generate-automation-framework`     | Scaffold Playwright, Selenium, or Appium POM frameworks   |
+| `/generate-automation-from-testcases`| Convert manual test cases into POM automation scripts     |
+| `/generate-automation-from-ui-flow`  | Inspect live UI flows and generate automation scripts     |
+| `/generate-combinatorial-test-data`  | Generate Pairwise/Orthogonal Array combinatorial data     |
+| `/generate-cross-module-test-plan`   | Build cross-module interaction test plans and matrices    |
+| `/generate-locator`                  | Inspect DOM and generate resilient UI locators            |
+| `/generate-manual-testcases-rbt`     | Generate 6-step AI-RBT manual test cases                  |
+| `/generate-requirements-from-website`| Browse websites and extract structured requirements       |
+| `/generate-test-data`                | Generate structured, unique, traceable test data          |
+| `/generate-testcases-from-requirements`| Generate quick manual test cases from requirements      |
+| `/import-test-results-xray`          | Authenticate and import test results into Jira Xray       |
 
 ---
 
@@ -313,7 +352,7 @@ allowed-tools: Read, Grep, Glob
 
 ## 🛠️ Runtime Scripts
 
-AG Kit includes **7 user-facing top-level utilities**, **2 internal registry/runner modules**, **4 Antigravity runtime utilities**, and **18 skill-level scripts**.
+AG Kit includes **11 user-facing top-level utilities**, **2 internal registry/runner modules**, **4 Antigravity runtime utilities**, and **28 skill-level scripts**.
 
 ### Toolkit utilities
 
@@ -324,6 +363,10 @@ AG Kit includes **7 user-facing top-level utilities**, **2 internal registry/run
 | `scripts/validate_kit.py` | Self-check versions, registry, memory, links, and references | After editing `.agents/` |
 | `scripts/generate_manifest.py` | Generate/check component registry and lock | After changing managed metadata or runtime files |
 | `scripts/dependency_graph.py` | Generate/check workflow-agent-skill graph | After changing dependencies |
+| `scripts/sync_platforms.py` | Sync `.agents/` to Claude Code, Codex, and Cursor | After changing rules, agents, or skills |
+| `scripts/sync_web_manifest.py` | Sync Web Portal manifests and `EMBEDDED_DATA` | After changing component metadata |
+| `scripts/scaffold_component.py` | Scaffold compliant agents, skills, and workflows | Adding new toolkit components |
+| `scripts/ndanhpc_cli.py` | Interactive TUI and CLI toolkit browser/updater | Inspecting, simulating, or managing the kit |
 | `scripts/session_manager.py` | Summarize project/session context | At session start or status checks |
 | `scripts/auto_preview.py` | Start, stop, and inspect local preview servers | UI development |
 | `scripts/validation_runner.py` | Shared process runner used by checklist/verify | Internal module |
@@ -381,7 +424,7 @@ For command details and prerequisites, see [scripts/README.md](scripts/README.md
 | **Total Agents**    | 25                                |
 | **Total Skills**    | 67                                |
 | **Total Workflows** | 32          |
-| **Toolkit Utilities** | 7 user-facing + 2 internal modules |
+| **Toolkit Utilities** | 11 user-facing + 2 internal modules |
 | **Antigravity Utilities** | 4 runtime utilities              |
 | **Total Skill Scripts** | 28                              |
 | **Coverage**        | Web, API, mobile, security, quality, runtime, orchestration |

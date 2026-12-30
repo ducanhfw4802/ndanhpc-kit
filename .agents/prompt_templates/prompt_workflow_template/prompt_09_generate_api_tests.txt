@@ -1,4 +1,4 @@
-/generate_api_tests_from_swagger
+/generate-api-tests-from-swagger
 
 # CONTEXT
 - Framework: [REST Assured (Java) / Playwright API (TypeScript) / Supertest (TypeScript) / Requests + Pytest (Python)]

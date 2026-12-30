@@ -1,7 +1,7 @@
 # ============================================================
 # BƯỚC 5: SINH MÃ AUTOMATION (Script Generation)
 # ============================================================
-# Workflow: /generate_automation_from_testcases (tiếp tục)
+# Workflow: /generate-automation-from-testcases (tiếp tục)
 # Skill:    qa_automation_engineer
 # ============================================================
 # CÁCH DÙNG:
@@ -71,7 +71,4 @@ Sau khi sinh code, AI **phải tự chạy test**:
 
 ---
 
-> ⚠️ Tham khảo framework-specific rules:
-> - Playwright: `.agent/rules/playwright_rules.md`
-> - Selenium: `.agent/rules/selenium_rules.md`
-> - Appium: `.agent/rules/appium_rules.md`
+> ⚠️ Tham khảo quy tắc kiểm thử chung (Playwright, Selenium, Appium) tại `.agents/rules/qa-testing-rules.md`.

@@ -89,35 +89,35 @@ Manual test cases được sinh theo phương pháp **AI-RBT 6 bước**, bao g�
 ### Sinh Requirements từ Website
 
 ```
-/generate_requirements_from_website
+/generate-requirements-from-website
 ```
 Cung cấp URL module → AI sẽ inspect DOM thực tế và sinh tài liệu requirements.
 
 ### Phân Tích Requirement Document
 
 ```
-/analyze_requirement_document
+/analyze-requirement-document
 ```
 Cung cấp file .doc / Jira ticket / requirement document → AI phân tích chi tiết: AC breakdown, dependencies, ambiguities, risks. **KHÔNG sinh test cases.**
 
 ### Sinh Test Cases từ Requirements
 
 ```
-/generate_testcases_from_requirements     # Quick Mode — sinh nhanh
-/generate_manual_testcases_rbt            # Full RBT — 6 bước đầy đủ
+/generate-testcases-from-requirements     # Quick Mode — sinh nhanh
+/generate-manual-testcases-rbt            # Full RBT — 6 bước đầy đủ
 ```
 
 ### Sinh Test Cases từ Jira
 
 ```
-/fetch_jira_requirements                  # Lấy requirements từ Jira
-/generate_testcases_from_requirements     # Sinh TCs từ requirements đã lấy
+/fetch-jira-requirements                  # Lấy requirements từ Jira
+/generate-testcases-from-requirements     # Sinh TCs từ requirements đã lấy
 ```
 
 ### Chuyển Manual → Automation
 
 ```
-/generate_automation_from_testcases       # Convert TCs → automation scripts
+/generate-automation-from-testcases       # Convert TCs → automation scripts
 ```
 
 ---

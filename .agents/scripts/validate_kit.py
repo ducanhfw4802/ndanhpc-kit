@@ -22,6 +22,7 @@ except ImportError:  # pragma: no cover - optional enhancement
     yaml = None
 
 from component_registry import (
+    _fallback_frontmatter as fallback_frontmatter,
     build_lock,
     build_manifest,
     canonical_json,
@@ -68,19 +69,6 @@ def extract_frontmatter(path: Path) -> tuple[str | None, int]:
     if end < 0:
         return None, 1
     return text[4:end], 1
-
-
-def fallback_frontmatter(raw: str) -> dict[str, object]:
-    data: dict[str, object] = {}
-    for line in raw.splitlines():
-        if not line or line[0].isspace() or line.lstrip().startswith("#"):
-            continue
-        match = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
-        if not match:
-            continue
-        key, value = match.groups()
-        data[key] = value.strip().strip('"\'')
-    return data
 
 
 def parse_frontmatter(path: Path, findings: list[Finding]) -> dict[str, object] | None:
@@ -225,8 +213,21 @@ def validate_manifest(root: Path, findings: list[Finding]) -> None:
         return
     if actual_manifest != expected_manifest:
         add(findings, "error", "manifest.stale", Path("manifest.json"), "Registry differs from component frontmatter; regenerate it")
-    if actual_lock != expected_lock:
-        add(findings, "error", "manifest.lock_stale", Path("manifest.lock.json"), "Lock differs from current component files; regenerate it")
+    if _is_toolkit_source_repo(root):
+        if actual_lock != expected_lock:
+            add(findings, "error", "manifest.lock_stale", Path("manifest.lock.json"), "Lock differs from current component files; regenerate it")
+    else:
+        actual_components = {
+            k: v for k, v in actual_lock.get("components", {}).items() if not k.startswith("memory/")
+        }
+        expected_components = {
+            k: v for k, v in expected_lock.get("components", {}).items() if not k.startswith("memory/")
+        }
+        if (
+            actual_lock.get("manifestSha256") != expected_lock.get("manifestSha256")
+            or actual_components != expected_components
+        ):
+            add(findings, "error", "manifest.lock_stale", Path("manifest.lock.json"), "Lock differs from current component files; regenerate it")
 
     skill_versions = {name: data["version"] for name, data in expected_manifest["skills"].items()}
     for agent_name, agent in expected_manifest["agents"].items():
@@ -252,8 +253,19 @@ def validate_generated_docs(root: Path, findings: list[Finding]) -> None:
         add(findings, "error", "graph.stale", Path("DEPENDENCY_GRAPH.md"), "Dependency graph is stale")
 
 
+def _is_toolkit_source_repo(root: Path) -> bool:
+    pkg_file = root.parent / "package.json"
+    if not pkg_file.is_file():
+        return False
+    try:
+        return json.loads(pkg_file.read_text("utf-8")).get("name") == "ndanhpc-kit"
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
 def validate_markdown_links(root: Path, findings: list[Finding]) -> None:
     pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+    boundary = root.parent.resolve() if _is_toolkit_source_repo(root) else root.resolve()
     for path in root.rglob("*.md"):
         text = path.read_text("utf-8", errors="replace")
         for match in pattern.finditer(text):
@@ -268,7 +280,7 @@ def validate_markdown_links(root: Path, findings: list[Finding]) -> None:
                 continue
             target = (path.parent / target_text).resolve()
             try:
-                target.relative_to(root.resolve())
+                target.relative_to(boundary)
             except ValueError:
                 continue
             if path.relative_to(root).as_posix() == "skills/documentation-templates/SKILL.md" and target_text.startswith("./docs/"):

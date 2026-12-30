@@ -116,11 +116,35 @@ get_remote_version() {
     fi
 }
 
-is_git_clone_root() {
-    if [ -d ".git" ] && [ -f ".agents/VERSION" ] && [ -f "package.json" ]; then
-        return 0
+prompt_read() {
+    local var_name="$1"
+    local default_val="$2"
+    local reply=""
+    if [ -t 0 ] || [ -n "${BASH_SOURCE[0]:-}" ]; then
+        read -r reply || reply="$default_val"
+    elif [ -e /dev/tty ] && [ -r /dev/tty ] && [ -t 1 ]; then
+        read -r reply </dev/tty || reply="$default_val"
+    else
+        reply="$default_val"
     fi
-    return 1
+    printf -v "$var_name" '%s' "${reply:-$default_val}"
+}
+
+is_git_clone_root() {
+    if [ ! -d ".git" ] || [ ! -f ".agents/VERSION" ] || [ ! -f "package.json" ]; then
+        return 1
+    fi
+    if ! grep -Eq '"name"[[:space:]]*:[[:space:]]*"ndanhpc-kit"' "package.json"; then
+        return 1
+    fi
+    local origin_url=""
+    if command -v git >/dev/null 2>&1; then
+        origin_url=$(git remote get-url origin 2>/dev/null || echo "")
+    fi
+    case "$origin_url" in
+        *ducanhfw4802/ndanhpc-kit*|*ndanhpc-kit.git*) return 0 ;;
+        *) return 1 ;;
+    esac
 }
 
 do_install() {
@@ -134,8 +158,9 @@ do_install() {
     if [ "$local_ver" != "chưa cài đặt" ]; then
         log_warn "Phát hiện NDANHPC Kit đã tồn tại (Phiên bản: v${local_ver}) tại: ${target_dir}"
         printf "Bạn có muốn cập nhật lên bản mới nhất không? (y/n, mặc định y): "
-        read -r choice || choice="y"
-        if [ "$choice" = "y" ] || [ "$choice" = "Y" ] || [ -z "$choice" ]; then
+        local choice
+        prompt_read choice "y"
+        if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
             do_update
             return 0
         else
@@ -171,8 +196,11 @@ do_install() {
     fi
     if command -v python3 >/dev/null 2>&1 && [ -f ".agents/scripts/validate_kit.py" ]; then
         log_info "Đang chạy kiểm định toàn vẹn cấu trúc..."
-        python3 .agents/scripts/validate_kit.py >/dev/null 2>&1 || true
-        log_success "Kiểm định toàn vẹn: 100% SẴN SÀNG."
+        if python3 .agents/scripts/validate_kit.py >/dev/null 2>&1; then
+            log_success "Kiểm định toàn vẹn: 100% SẴN SÀNG."
+        else
+            log_warn "Kiểm định cấu trúc có cảnh báo/lỗi. Chạy 'python3 .agents/scripts/validate_kit.py' để xem chi tiết."
+        fi
     fi
 
     printf "\n${C_BOLD}${C_GREEN}🎉 CHÚC MỪNG! NDANHPC KIT ĐÃ ĐƯỢC CÀI ĐẶT THÀNH CÔNG.${C_RESET}\n"
@@ -194,8 +222,9 @@ do_update() {
     if [ "$local_ver" = "chưa cài đặt" ]; then
         log_warn "Chưa tìm thấy NDANHPC Kit tại thư mục hiện tại: ${target_dir}"
         printf "Bạn có muốn tiến hành cài mới không? (y/n, mặc định y): "
-        read -r choice || choice="y"
-        if [ "$choice" = "y" ] || [ "$choice" = "Y" ] || [ -z "$choice" ]; then
+        local choice
+        prompt_read choice "y"
+        if [ "$choice" = "y" ] || [ "$choice" = "Y" ]; then
             do_install
             return 0
         else
@@ -212,7 +241,8 @@ do_update() {
     if [ "$remote_ver" != "không xác định" ] && [ "$remote_ver" = "$local_ver" ]; then
         log_success "Bạn đang sử dụng phiên bản mới nhất (${C_GREEN}v${local_ver}${C_RESET}). Không cần cập nhật!"
         printf "Bạn có muốn buộc cài đặt lại (force refresh) không? (y/n, mặc định n): "
-        read -r force_choice || force_choice="n"
+        local force_choice
+        prompt_read force_choice "n"
         if [ "$force_choice" != "y" ] && [ "$force_choice" != "Y" ]; then
             log_info "Đã giữ nguyên phiên bản hiện tại."
             return 0
@@ -221,11 +251,21 @@ do_update() {
 
     log_info "Bắt đầu cập nhật: ${C_YELLOW}v${local_ver}${C_RESET} ➔ ${C_GREEN}v${remote_ver}${C_RESET}"
 
-    # Trường hợp 1: Nếu là git clone repository gốc
+    # Trường hợp 1: Nếu là git clone repository gốc của ndanhpc-kit
     if is_git_clone_root; then
         log_info "Phát hiện thư mục là Git repository gốc (ndanhpc-kit). Đang cập nhật qua Git..."
+        if [ -n "$(git status --porcelain 2>/dev/null || echo "")" ]; then
+            log_error "Repository đang có thay đổi chưa commit! Vui lòng commit hoặc stash trước khi cập nhật."
+            exit 1
+        fi
+        local current_branch
+        current_branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+        if [ "$current_branch" != "$REPO_BRANCH" ]; then
+            log_error "Đang ở nhánh '${current_branch}' (không phải '${REPO_BRANCH}'). Từ chối tự động reset."
+            exit 1
+        fi
         git fetch origin "${REPO_BRANCH}"
-        git reset --hard "origin/${REPO_BRANCH}"
+        git merge --ff-only "origin/${REPO_BRANCH}"
         if command -v npm >/dev/null 2>&1; then
             log_info "Đồng bộ registry và dependencies..."
             npm run manifest >/dev/null 2>&1 || true
@@ -243,7 +283,7 @@ do_update() {
     # Sao lưu bộ nhớ cấu hình người dùng nếu có (.agents/memory/)
     local backup_memory="${tmp_dir}/memory_backup"
     if [ -d ".agents/memory" ]; then
-        cp -r ".agents/memory" "$backup_memory"
+        cp -a ".agents/memory" "$backup_memory"
     fi
 
     log_info "Đang tải bản cập nhật mới nhất từ GitHub..."
@@ -260,14 +300,20 @@ do_update() {
 
     # Tạo backup bản cũ trước khi đè
     rm -rf ".agents.bak"
-    cp -r ".agents" ".agents.bak"
+    cp -a ".agents" ".agents.bak"
 
-    # Copy đè bản mới
-    cp -r "${extracted_root}/.agents/"* ".agents/"
+    # Copy đè bản mới (bao gồm cả dotfiles nếu có); rollback nếu lỗi
+    if ! cp -a "${extracted_root}/.agents/." ".agents/"; then
+        log_error "Cập nhật thất bại khi ghi file mới. Đang khôi phục từ '.agents.bak/'..."
+        rm -rf ".agents"
+        cp -a ".agents.bak" ".agents"
+        exit 1
+    fi
 
-    # Khôi phục bộ nhớ cấu hình người dùng
+    # Khôi phục đầy đủ bộ nhớ người dùng (ghi đè file mặc định nhưng giữ file mới từ upstream)
     if [ -d "$backup_memory" ]; then
-        cp -rn "$backup_memory/"* ".agents/memory/" 2>/dev/null || true
+        mkdir -p ".agents/memory"
+        cp -af "$backup_memory/." ".agents/memory/"
     fi
 
     local updated_ver
@@ -279,8 +325,11 @@ do_update() {
         python3 .agents/scripts/sync_platforms.py >/dev/null 2>&1 && log_info "Đã đồng bộ cho Claude Code / Codex / Cursor (AGENTS.md, CLAUDE.md, .cursor/rules)." || true
     fi
     if command -v python3 >/dev/null 2>&1 && [ -f ".agents/scripts/validate_kit.py" ]; then
-        python3 .agents/scripts/validate_kit.py >/dev/null 2>&1 || true
-        log_success "Kiểm định toàn vẹn: Hợp lệ 100%."
+        if python3 .agents/scripts/validate_kit.py >/dev/null 2>&1; then
+            log_success "Kiểm định toàn vẹn: Hợp lệ 100%."
+        else
+            log_warn "Kiểm định cấu trúc có cảnh báo/lỗi. Chạy 'python3 .agents/scripts/validate_kit.py' để xem chi tiết."
+        fi
     fi
 }
 
@@ -297,7 +346,8 @@ do_uninstall() {
 
     printf "${C_RED}${C_BOLD}CẢNH BÁO: Thao tác này sẽ xóa toàn bộ thư mục .agents/ khỏi dự án của bạn.${C_RESET}\n"
     printf "Bạn có chắc chắn muốn gỡ bỏ NDANHPC Kit v%s không? (yes/no): " "$local_ver"
-    read -r confirm || confirm="no"
+    local confirm
+    prompt_read confirm "no"
 
     if [ "$confirm" != "yes" ] && [ "$confirm" != "y" ] && [ "$confirm" != "YES" ]; then
         log_info "Hủy thao tác gỡ bỏ."
@@ -313,7 +363,11 @@ do_uninstall() {
     [ -L ".claude/skills" ] && rm -f ".claude/skills"
     [ -L ".claude/agents" ] && rm -f ".claude/agents"
     rmdir ".claude" 2>/dev/null || true
-    rm -rf ".cursor/rules"/*.mdc 2>/dev/null || true
+    if [ -d ".cursor/rules" ]; then
+        for f in ".cursor/rules"/*.mdc; do
+            if [ -f "$f" ] && grep -q "generated by sync_platforms.py" "$f"; then rm -f "$f"; fi
+        done
+    fi
     rmdir ".cursor/rules" ".cursor" 2>/dev/null || true
     log_success "Đã gỡ bỏ hoàn toàn NDANHPC Kit khỏi: ${target_dir}"
 }
@@ -327,8 +381,10 @@ do_check() {
     printf "────────────────────────────────────────────────────────\n"
     printf "  • Phiên bản trên máy hiện tại : ${C_CYAN}v%s${C_RESET}\n" "$local_ver"
     printf "  • Phiên bản mới nhất trên GitHub: ${C_GREEN}v%s${C_RESET}\n" "$remote_ver"
-    if [ "$local_ver" != "chưa cài đặt" ] && [ "$local_ver" = "$remote_ver" ]; then
+    if [ "$local_ver" != "chưa cài đặt" ] && [ "$remote_ver" != "không xác định" ] && [ "$local_ver" = "$remote_ver" ]; then
         printf "  • Trạng thái                    : ${C_GREEN}Đang ở bản mới nhất${C_RESET}\n"
+    elif [ "$local_ver" != "chưa cài đặt" ] && [ "$remote_ver" = "không xác định" ]; then
+        printf "  • Trạng thái                    : ${C_YELLOW}Không thể kiểm tra phiên bản trên GitHub (offline hoặc lỗi mạng)${C_RESET}\n"
     elif [ "$local_ver" != "chưa cài đặt" ]; then
         printf "  • Trạng thái                    : ${C_YELLOW}Có bản cập nhật mới!${C_RESET} Chạy: bash install.sh update\n"
     else

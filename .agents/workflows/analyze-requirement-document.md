@@ -172,7 +172,7 @@ Agent PHẢI xuất artifact theo cấu trúc sau:
 
 | Sau khi phân tích xong | Workflow tiếp theo |
 |---|---|
-| Cần sinh test cases nhanh | `/generate_testcases_from_requirements` |
-| Cần sinh test cases bài bản (RBT 6 bước) | `/generate_manual_testcases_rbt` |
-| Cần sinh automation scripts | `/generate_automation_from_testcases` |
-| Cần phân tích cross-module | `/generate_cross_module_test_plan` |
+| Cần sinh test cases nhanh | `/generate-testcases-from-requirements` |
+| Cần sinh test cases bài bản (RBT 6 bước) | `/generate-manual-testcases-rbt` |
+| Cần sinh automation scripts | `/generate-automation-from-testcases` |
+| Cần phân tích cross-module | `/generate-cross-module-test-plan` |

@@ -1,11 +1,42 @@
 #!/usr/bin/env node
 
+import path from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
+
+function isUnixRootDelete(command) {
+  for (const segment of command.split(/[;&|\n]+/)) {
+    const match = segment.match(/^\s*(?:sudo\s+)?rm\s+(.+)$/i);
+    if (!match) continue;
+    const tokens = match[1].trim().split(/\s+/);
+    let hasRecursive = false;
+    let hasForce = false;
+    let endOfFlags = false;
+    const targets = [];
+    for (const token of tokens) {
+      if (!endOfFlags && token === '--') {
+        endOfFlags = true;
+      } else if (!endOfFlags && token.startsWith('--')) {
+        if (token === '--recursive') hasRecursive = true;
+        else if (token === '--force') hasForce = true;
+      } else if (!endOfFlags && token.startsWith('-') && token.length > 1) {
+        if (/[rR]/.test(token)) hasRecursive = true;
+        if (/f/.test(token)) hasForce = true;
+      } else {
+        targets.push(token.replace(/^['"]|['"]$/g, ''));
+      }
+    }
+    if (hasRecursive && hasForce && targets.some(t => /^\/(?:\*)?$/.test(t))) {
+      return true;
+    }
+  }
+  return false;
+}
 
 const BLOCK_RULES = [
   {
     id: 'unix-root-delete',
-    pattern: /(?:^|[;&|]\s*)(?:sudo\s+)?rm\s+(?:-[A-Za-z]*r[A-Za-z]*f[A-Za-z]*|-[A-Za-z]*f[A-Za-z]*r[A-Za-z]*)\s+(?:--\s+)?\/(?:\*|\s|$)/i,
+    test: isUnixRootDelete,
     message: 'recursive deletion of the filesystem root'
   },
   {
@@ -66,7 +97,8 @@ export function extractCommand(payload) {
 
 export function evaluateCommand(command) {
   for (const rule of BLOCK_RULES) {
-    if (rule.pattern.test(command)) {
+    const matched = typeof rule.test === 'function' ? rule.test(command) : rule.pattern.test(command);
+    if (matched) {
       return {allowed: false, rule: rule.id, reason: rule.message};
     }
   }
@@ -106,6 +138,6 @@ async function main() {
   return 0;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   process.exitCode = await main();
 }

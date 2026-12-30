@@ -1,5 +1,5 @@
 ---
-description: Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification.
+description: "Strict guidelines for QA testing, manual test case design, locator strategy, smart waits, Playwright/Selenium/Appium automation, and API verification."
 alwaysApply: false
 ---
 

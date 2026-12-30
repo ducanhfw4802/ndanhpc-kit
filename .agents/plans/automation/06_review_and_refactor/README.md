@@ -1,6 +1,6 @@
 # Bước 6: Kiểm duyệt & Tối ưu (Review & Refactoring)
 
-**Workflow:** `/generate_automation_from_testcases` (tiếp tục)
+**Workflow:** `/generate-automation-from-testcases` (tiếp tục)
 **Skill:** `qa_automation_engineer`
 
 ---
@@ -35,4 +35,4 @@ Sau khi test chạy PASS, "dọn dẹp" code để đạt chuẩn **Clean Code**
 
 - Bước này có thể chạy tự động trong workflow One-Click (AI tự cleanup sau khi test PASS).
 - Nếu chạy thủ công, paste source code vào để AI review.
-- Code phải đạt tiêu chuẩn `.agent/rules/automation_rules.md` trước khi commit.
+- Code phải đạt tiêu chuẩn `.agents/rules/qa-testing-rules.md` trước khi commit.
